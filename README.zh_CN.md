@@ -387,7 +387,7 @@ VERSION=master
 git clone --recurse-submodule https://github.com/localizethedocs/qemu-docs-l10n.git
 cd qemu-docs-l10n
 cmake --preset ${LANGUAGE} -DVERSION=${VERSION}
-cmake --build out/build/${LANGUAGE}
+cmake --build --preset ${LANGUAGE}
 ```
 
 You can switch to other available languages and versions by the flyout navigation menu.
