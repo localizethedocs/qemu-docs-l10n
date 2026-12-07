@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: QEMU master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-23 09:30+0000\n"
+"POT-Creation-Date: 2026-12-07 22:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -54,31 +54,42 @@ msgid ""
 "3D acceleration requirements are described in a further sections."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:33
+#: ../../../system/devices/virtio/virtio-gpu.rst:34
+msgid ""
+"As 3D acceleration by its very nature involves giving the guest fairly "
+"complete access to a bus master processing unit in the host GPU we consider "
+"this outside the virtualisation use case with respect to security. You "
+"should only ever enable 3D acceleration with trusted guests. There is still "
+"the option of off-loading 3D acceleration to a separate process "
+"via :ref:`vhost_user_proto` depending on what guarantees that process can "
+"make and how well confined it can be if things go wrong."
+msgstr ""
+
+#: ../../../system/devices/virtio/virtio-gpu.rst:45
 msgid "QEMU virtio-gpu variants"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:35
+#: ../../../system/devices/virtio/virtio-gpu.rst:47
 msgid "QEMU virtio-gpu device variants come in the following form:"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:37
+#: ../../../system/devices/virtio/virtio-gpu.rst:49
 msgid "``virtio-vga[-BACKEND]``"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:38
+#: ../../../system/devices/virtio/virtio-gpu.rst:50
 msgid "``virtio-gpu[-BACKEND][-INTERFACE]``"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:39
+#: ../../../system/devices/virtio/virtio-gpu.rst:51
 msgid "``vhost-user-vga``"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:40
+#: ../../../system/devices/virtio/virtio-gpu.rst:52
 msgid "``vhost-user-pci``"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:42
+#: ../../../system/devices/virtio/virtio-gpu.rst:54
 msgid ""
 "**Backends:** QEMU provides a 2D virtio-gpu backend, and two accelerated "
 "backends: virglrenderer ('gl' device label) and rutabaga_gfx ('rutabaga' "
@@ -86,7 +97,7 @@ msgid ""
 "in a separate process for improved isolation."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:47
+#: ../../../system/devices/virtio/virtio-gpu.rst:59
 msgid ""
 "**Interfaces:** QEMU further categorizes virtio-gpu device variants based on "
 "the interface exposed to the guest. The interfaces can be classified into "
@@ -95,7 +106,7 @@ msgid ""
 "gpu."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:53
+#: ../../../system/devices/virtio/virtio-gpu.rst:65
 msgid ""
 "The VGA ones always use the PCI interface, but for the non-VGA ones, the "
 "user can further pick between MMIO or PCI. For MMIO, the user can suffix the "
@@ -104,32 +115,32 @@ msgid ""
 "default will be chosen."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:60
+#: ../../../system/devices/virtio/virtio-gpu.rst:72
 msgid "virtio-gpu 2d"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:62
+#: ../../../system/devices/virtio/virtio-gpu.rst:74
 msgid ""
 "The default 2D backend only performs 2D operations. The guest needs to "
 "employ a software renderer for 3D graphics."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:65
+#: ../../../system/devices/virtio/virtio-gpu.rst:77
 msgid ""
 "Typically, the software renderer is provided by `Mesa`_ or `SwiftShader`_. "
 "Mesa's implementations (LLVMpipe, Lavapipe and virgl below) work out of box "
 "on typical modern Linux distributions."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:70
+#: ../../../system/devices/virtio/virtio-gpu.rst:82
 msgid "-device virtio-gpu"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:76
+#: ../../../system/devices/virtio/virtio-gpu.rst:88
 msgid "virtio-gpu virglrenderer"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:78
+#: ../../../system/devices/virtio/virtio-gpu.rst:90
 msgid ""
 "When using `virgl`_ accelerated graphics mode in the guest, OpenGL API calls "
 "are translated into an intermediate representation (see `Gallium3D`_). The "
@@ -138,7 +149,7 @@ msgid ""
 "representation back to OpenGL API calls."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:84
+#: ../../../system/devices/virtio/virtio-gpu.rst:96
 msgid ""
 "By default OpenGL version on guest is limited to 4.3. In order to enable "
 "OpenGL 4.6 support, virtio-gpu  host blobs feature (``hostmem`` and ``blob`` "
@@ -146,13 +157,13 @@ msgid ""
 "virtio-gpu host memory window. This is typically between 256M and 8G."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:90
+#: ../../../system/devices/virtio/virtio-gpu.rst:102
 msgid ""
 "-device virtio-gpu-gl\n"
 "-device virtio-gpu-gl,hostmem=8G,blob=true"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:97
+#: ../../../system/devices/virtio/virtio-gpu.rst:109
 msgid ""
 "Translation of Vulkan API calls is supported since release of "
 "`virglrenderer`_ v1.0.0 using `venus`_ protocol. ``Venus`` virtio-gpu "
@@ -162,11 +173,11 @@ msgid ""
 "is typically between 256M and 8G."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:104
+#: ../../../system/devices/virtio/virtio-gpu.rst:116
 msgid "-device virtio-gpu-gl,hostmem=8G,blob=true,venus=true"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:108
+#: ../../../system/devices/virtio/virtio-gpu.rst:120
 msgid ""
 "DRM native context is supported since release of `virglrenderer`_ v1.0.0 "
 "using `drm`_ protocol.  ``DRM`` virtio-gpu capability set (\"capset\") "
@@ -176,189 +187,189 @@ msgid ""
 "and 8G."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:115
+#: ../../../system/devices/virtio/virtio-gpu.rst:127
 msgid "-device virtio-gpu-gl,hostmem=8G,blob=on,drm_native_context=on"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:119
-#: ../../../system/devices/virtio/virtio-gpu.rst:220
+#: ../../../system/devices/virtio/virtio-gpu.rst:131
+#: ../../../system/devices/virtio/virtio-gpu.rst:232
 msgid "Linux Host Requirements"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:122
-#: ../../../system/devices/virtio/virtio-gpu.rst:153
-#: ../../../system/devices/virtio/virtio-gpu.rst:223
-#: ../../../system/devices/virtio/virtio-gpu.rst:231
+#: ../../../system/devices/virtio/virtio-gpu.rst:134
+#: ../../../system/devices/virtio/virtio-gpu.rst:165
+#: ../../../system/devices/virtio/virtio-gpu.rst:235
+#: ../../../system/devices/virtio/virtio-gpu.rst:243
 msgid "Capability"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:123
-#: ../../../system/devices/virtio/virtio-gpu.rst:154
-#: ../../../system/devices/virtio/virtio-gpu.rst:224
-#: ../../../system/devices/virtio/virtio-gpu.rst:232
+#: ../../../system/devices/virtio/virtio-gpu.rst:135
+#: ../../../system/devices/virtio/virtio-gpu.rst:166
+#: ../../../system/devices/virtio/virtio-gpu.rst:236
+#: ../../../system/devices/virtio/virtio-gpu.rst:244
 msgid "Kernel Version"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:124
+#: ../../../system/devices/virtio/virtio-gpu.rst:136
 msgid "Libvirglrenderer Version"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:125
-#: ../../../system/devices/virtio/virtio-gpu.rst:156
+#: ../../../system/devices/virtio/virtio-gpu.rst:137
+#: ../../../system/devices/virtio/virtio-gpu.rst:168
 msgid "OpenGL pass-through"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:126
+#: ../../../system/devices/virtio/virtio-gpu.rst:138
 msgid ""
 "Any Linux version compatible with QEMU if not using host blobs feature, "
 "Linux 6.13+ otherwise"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:128
-msgid "0.8.2+"
-msgstr ""
-
-#: ../../../system/devices/virtio/virtio-gpu.rst:129
-#: ../../../system/devices/virtio/virtio-gpu.rst:159
-msgid "Vulkan pass-through"
-msgstr ""
-
-#: ../../../system/devices/virtio/virtio-gpu.rst:130
-#: ../../../system/devices/virtio/virtio-gpu.rst:133
-#: ../../../system/devices/virtio/virtio-gpu.rst:139
-#: ../../../system/devices/virtio/virtio-gpu.rst:145
-#: ../../../system/devices/virtio/virtio-gpu.rst:226
-msgid "Linux 6.13+"
-msgstr ""
-
-#: ../../../system/devices/virtio/virtio-gpu.rst:131
-#: ../../../system/devices/virtio/virtio-gpu.rst:137
-msgid "1.0.0+"
-msgstr ""
-
-#: ../../../system/devices/virtio/virtio-gpu.rst:132
-#: ../../../system/devices/virtio/virtio-gpu.rst:162
-msgid "AMDGPU DRM native context"
-msgstr ""
-
-#: ../../../system/devices/virtio/virtio-gpu.rst:134
-msgid "1.1.0+"
-msgstr ""
-
-#: ../../../system/devices/virtio/virtio-gpu.rst:135
-#: ../../../system/devices/virtio/virtio-gpu.rst:165
-msgid "Freedreno DRM native context"
-msgstr ""
-
-#: ../../../system/devices/virtio/virtio-gpu.rst:136
-msgid "Linux 6.4+"
-msgstr ""
-
-#: ../../../system/devices/virtio/virtio-gpu.rst:138
-#: ../../../system/devices/virtio/virtio-gpu.rst:168
-msgid "Intel i915 DRM native context"
-msgstr ""
-
 #: ../../../system/devices/virtio/virtio-gpu.rst:140
-#: ../../../system/devices/virtio/virtio-gpu.rst:146
-msgid "1.3.0+"
+msgid "0.8.2+"
 msgstr ""
 
 #: ../../../system/devices/virtio/virtio-gpu.rst:141
 #: ../../../system/devices/virtio/virtio-gpu.rst:171
-msgid "Asahi DRM native context"
+msgid "Vulkan pass-through"
 msgstr ""
 
 #: ../../../system/devices/virtio/virtio-gpu.rst:142
-msgid "`Downstream version`_ of Asahi Linux kernel"
+#: ../../../system/devices/virtio/virtio-gpu.rst:145
+#: ../../../system/devices/virtio/virtio-gpu.rst:151
+#: ../../../system/devices/virtio/virtio-gpu.rst:157
+#: ../../../system/devices/virtio/virtio-gpu.rst:238
+msgid "Linux 6.13+"
 msgstr ""
 
 #: ../../../system/devices/virtio/virtio-gpu.rst:143
-msgid "1.2.0+"
+#: ../../../system/devices/virtio/virtio-gpu.rst:149
+msgid "1.0.0+"
 msgstr ""
 
 #: ../../../system/devices/virtio/virtio-gpu.rst:144
 #: ../../../system/devices/virtio/virtio-gpu.rst:174
-msgid "Panfrost native context"
+msgid "AMDGPU DRM native context"
+msgstr ""
+
+#: ../../../system/devices/virtio/virtio-gpu.rst:146
+msgid "1.1.0+"
+msgstr ""
+
+#: ../../../system/devices/virtio/virtio-gpu.rst:147
+#: ../../../system/devices/virtio/virtio-gpu.rst:177
+msgid "Freedreno DRM native context"
+msgstr ""
+
+#: ../../../system/devices/virtio/virtio-gpu.rst:148
+msgid "Linux 6.4+"
 msgstr ""
 
 #: ../../../system/devices/virtio/virtio-gpu.rst:150
-#: ../../../system/devices/virtio/virtio-gpu.rst:228
-msgid "Linux Guest Requirements"
+#: ../../../system/devices/virtio/virtio-gpu.rst:180
+msgid "Intel i915 DRM native context"
+msgstr ""
+
+#: ../../../system/devices/virtio/virtio-gpu.rst:152
+#: ../../../system/devices/virtio/virtio-gpu.rst:158
+msgid "1.3.0+"
+msgstr ""
+
+#: ../../../system/devices/virtio/virtio-gpu.rst:153
+#: ../../../system/devices/virtio/virtio-gpu.rst:183
+msgid "Asahi DRM native context"
+msgstr ""
+
+#: ../../../system/devices/virtio/virtio-gpu.rst:154
+msgid "`Downstream version`_ of Asahi Linux kernel"
 msgstr ""
 
 #: ../../../system/devices/virtio/virtio-gpu.rst:155
-#: ../../../system/devices/virtio/virtio-gpu.rst:233
-msgid "Mesa Version"
+msgid "1.2.0+"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:157
-msgid "Any Linux version supporting virtio-gpu"
+#: ../../../system/devices/virtio/virtio-gpu.rst:156
+#: ../../../system/devices/virtio/virtio-gpu.rst:186
+msgid "Panfrost native context"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:158
-msgid "16.0.0+"
-msgstr ""
-
-#: ../../../system/devices/virtio/virtio-gpu.rst:160
-#: ../../../system/devices/virtio/virtio-gpu.rst:235
-msgid "Linux 5.16+"
-msgstr ""
-
-#: ../../../system/devices/virtio/virtio-gpu.rst:161
-#: ../../../system/devices/virtio/virtio-gpu.rst:173
-msgid "24.2.0+"
-msgstr ""
-
-#: ../../../system/devices/virtio/virtio-gpu.rst:163
-#: ../../../system/devices/virtio/virtio-gpu.rst:166
-#: ../../../system/devices/virtio/virtio-gpu.rst:169
-#: ../../../system/devices/virtio/virtio-gpu.rst:172
-#: ../../../system/devices/virtio/virtio-gpu.rst:175
-msgid "Linux 6.14+"
-msgstr ""
-
-#: ../../../system/devices/virtio/virtio-gpu.rst:164
-msgid "25.0.0+"
+#: ../../../system/devices/virtio/virtio-gpu.rst:162
+#: ../../../system/devices/virtio/virtio-gpu.rst:240
+msgid "Linux Guest Requirements"
 msgstr ""
 
 #: ../../../system/devices/virtio/virtio-gpu.rst:167
-msgid "23.1.0+"
+#: ../../../system/devices/virtio/virtio-gpu.rst:245
+msgid "Mesa Version"
+msgstr ""
+
+#: ../../../system/devices/virtio/virtio-gpu.rst:169
+msgid "Any Linux version supporting virtio-gpu"
 msgstr ""
 
 #: ../../../system/devices/virtio/virtio-gpu.rst:170
-msgid "26.1.0+"
+msgid "16.0.0+"
+msgstr ""
+
+#: ../../../system/devices/virtio/virtio-gpu.rst:172
+#: ../../../system/devices/virtio/virtio-gpu.rst:247
+msgid "Linux 5.16+"
+msgstr ""
+
+#: ../../../system/devices/virtio/virtio-gpu.rst:173
+#: ../../../system/devices/virtio/virtio-gpu.rst:185
+msgid "24.2.0+"
+msgstr ""
+
+#: ../../../system/devices/virtio/virtio-gpu.rst:175
+#: ../../../system/devices/virtio/virtio-gpu.rst:178
+#: ../../../system/devices/virtio/virtio-gpu.rst:181
+#: ../../../system/devices/virtio/virtio-gpu.rst:184
+#: ../../../system/devices/virtio/virtio-gpu.rst:187
+msgid "Linux 6.14+"
 msgstr ""
 
 #: ../../../system/devices/virtio/virtio-gpu.rst:176
+msgid "25.0.0+"
+msgstr ""
+
+#: ../../../system/devices/virtio/virtio-gpu.rst:179
+msgid "23.1.0+"
+msgstr ""
+
+#: ../../../system/devices/virtio/virtio-gpu.rst:182
+msgid "26.1.0+"
+msgstr ""
+
+#: ../../../system/devices/virtio/virtio-gpu.rst:188
 msgid "`mr36814`_"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:181
+#: ../../../system/devices/virtio/virtio-gpu.rst:193
 msgid "virtio-gpu rutabaga"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:183
+#: ../../../system/devices/virtio/virtio-gpu.rst:195
 msgid ""
 "virtio-gpu can also leverage rutabaga_gfx to provide `gfxstream`_ rendering "
 "and `Wayland display passthrough`_.  With the gfxstream rendering mode, GLES "
 "and Vulkan calls are forwarded to the host with minimal modification."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:188
+#: ../../../system/devices/virtio/virtio-gpu.rst:200
 msgid ""
 "The crosvm book provides directions on how to build a `gfxstream-enabled "
 "rutabaga`_ and launch a `guest Wayland proxy`_."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:191
+#: ../../../system/devices/virtio/virtio-gpu.rst:203
 msgid ""
 "This device does require host blob support (``hostmem`` field below). The "
 "``hostmem`` field specifies the size of virtio-gpu host memory window. This "
 "is typically between 256M and 8G."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:195
+#: ../../../system/devices/virtio/virtio-gpu.rst:207
 msgid ""
 "At least one virtio-gpu capability set (\"capset\") must be specified when "
 "starting the device.  The currently capsets supported are ``gfxstream-"
@@ -367,14 +378,14 @@ msgid ""
 "also supported."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:200
+#: ../../../system/devices/virtio/virtio-gpu.rst:212
 msgid ""
 "The device will try to auto-detect the wayland socket path if the ``cross-"
 "domain`` capset name is set.  The user may optionally specify ``wayland-"
 "socket-path`` for non-standard paths."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:204
+#: ../../../system/devices/virtio/virtio-gpu.rst:216
 msgid ""
 "The ``wsi`` option can be set to ``surfaceless`` or ``headless``. "
 "Surfaceless doesn't create a native window surface, but does copy from the "
@@ -383,18 +394,18 @@ msgid ""
 "Surfaceless is the default if ``wsi`` is not specified."
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:211
+#: ../../../system/devices/virtio/virtio-gpu.rst:223
 msgid ""
 "-device virtio-gpu-rutabaga,gfxstream-vulkan=on,cross-domain=on,\n"
 "   hostmem=8G,wayland-socket-path=/tmp/nonstandard/mock_wayland.sock,\n"
 "   wsi=headless"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:225
-#: ../../../system/devices/virtio/virtio-gpu.rst:234
+#: ../../../system/devices/virtio/virtio-gpu.rst:237
+#: ../../../system/devices/virtio/virtio-gpu.rst:246
 msgid "Vulkan+Wayland pass-through"
 msgstr ""
 
-#: ../../../system/devices/virtio/virtio-gpu.rst:236
+#: ../../../system/devices/virtio/virtio-gpu.rst:248
 msgid "24.3.0+"
 msgstr ""
