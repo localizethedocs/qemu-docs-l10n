@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hexagon boot interface &mdash; QEMU 11.1.92 說明文件</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=b3ae9cc8" />
+
+  
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+    <link rel="canonical" href="https://projects.localizethedocs.org/qemu-docs-l10n/system/hexagon/boot.html" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../../_static/documentation_options.js?v=d2a5c7bf"></script>
+        <script src="../../_static/doctools.js?v=888ff710"></script>
+        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../../_static/translations.js?v=d9a6981e"></script>
+        <script src="../../_static/custom.js?v=2ab9f71d"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜尋" href="../../search.html" />
+    <link rel="next" title="Booting guest operating systems" href="operating-systems.html" />
+    <link rel="prev" title="Running SDK programs" href="sdk-programs.html" />
+ 
+<script type="text/javascript" src="../../ltd-provenance.js"></script>
+<script type="text/javascript" src="../../ltd-current.js"></script>
+<script type="text/javascript" src="../../../../ltd-config.js"></script>
+<script type="text/javascript" src="../../../../ltd-flyout.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #802400" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            QEMU
+              <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                master
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">目次：</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../about/index.html">關於 QEMU</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">系統仿真</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../introduction.html">介紹</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../invocation.html">Invocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device-emulation.html">裝置仿真</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../keys.html">Keys in the graphical frontends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mux-chardev.html">Keys in the character backend multiplexer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monitor.html">QEMU Monitor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../images.html">Disk Images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../virtio-net-failover.html">QEMU virtio-net standby (net_failover)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linuxboot.html">Direct Linux Boot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generic-loader.html">Generic Loader</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guest-loader.html">Guest Loader</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../barrier.html">QEMU Barrier Client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vnc-security.html">VNC security</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tls.html">TLS setup for network services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../secrets.html">Providing secret data to QEMU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../authz.html">Client authorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gdb.html">GDB usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../replay.html">Record/replay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../managed-startup.html">Managed start up options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bootindex.html">Managing device boot order with bootindex properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cpu-hotplug.html">Virtual CPU hotplug</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pr-manager.html">Persistent reservation managers</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../targets.html">QEMU System Emulator Targets</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../target-arm.html">Arm System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-avr.html">AVR System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-loongarch.html">LoongArch System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-m68k.html">ColdFire System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-mips.html">MIPS System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-or1k.html">OpenRISC System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-ppc.html">PowerPC System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-riscv.html">RISC-V System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-rx.html">RX 系統仿真器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-s390x.html">s390x System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-sparc.html">Sparc32 System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-sparc64.html">Sparc64 System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-i386.html">x86 System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-xtensa.html">Xtensa System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-hexagon.html">Hexagon System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-hexagon.html#components">Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-hexagon.html#bootstrapping">Bootstrapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-hexagon.html#semihosting">Semihosting</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../target-hexagon.html#hexagon-vm-host">Hexagon VM host</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="machines.html">Hexagon machines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sdk-programs.html">Running SDK programs</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Hexagon boot interface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="operating-systems.html">Booting guest operating systems</a></li>
+<li class="toctree-l4"><a class="reference internal" href="emulation.html">Hexagon CPU architecture support</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cdsp.html">Board-specific boot firmware</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nitro.html">AWS Nitro Enclaves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../whpx.html">Windows Hypervisor Platform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Composable SR-IOV device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qemu-colo.html">Qemu COLO Fault Tolerance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guest-memfd.html">guest-memfd support</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../user/index.html">使用者模式仿真</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/index.html">工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">系統仿真管理與互通性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">系統仿真客機硬體規格</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">開發者資訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">詞彙表</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单"  style="background: #802400" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">QEMU</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">系統仿真</a></li>
+          <li class="breadcrumb-item"><a href="../targets.html">QEMU System Emulator Targets</a></li>
+          <li class="breadcrumb-item"><a href="../target-hexagon.html">Hexagon System emulator</a></li>
+      <li class="breadcrumb-item active">Hexagon boot interface</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/hexagon/boot.rst">查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="hexagon-boot-interface">
+<h1>Hexagon boot interface<a class="headerlink" href="#hexagon-boot-interface" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">qemu-system-hexagon</span></code> loads the initial image. Guest startup code
+initializes the stack, exception handling, and runtime state. When a
+Hexagon VM host is loaded, it establishes the guest OS’s boot environment.</p>
+<section id="initial-hardware-state">
+<h2>Initial hardware state<a class="headerlink" href="#initial-hardware-state" title="Link to this heading"></a></h2>
+<p>Only hardware thread zero starts executing. Other threads start powered
+off.</p>
+<p>Execution uses untranslated physical addresses in monitor mode. Guest software
+must populate TLB entries before enabling the MMU, and set up exception vectors
+and interrupt masks before enabling interrupts. See
+<a class="reference internal" href="../../devel/hexagon-sys.html"><span class="doc">Hexagon System Architecture</span></a> for the system architecture.</p>
+<p>QEMU sets thread zero’s PC to the selected image entry address. <code class="docutils literal notranslate"><span class="pre">EVB</span></code>
+initially contains zero; ELF startup code installs its own aligned event
+vector base.</p>
+</section>
+<section id="simulator-compatible-machines">
+<h2>Simulator-compatible machines<a class="headerlink" href="#simulator-compatible-machines" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">-kernel</span> <span class="pre">file</span></code> loads a little-endian Hexagon ELF, places its loadable
+segments according to their physical addresses, zero-fills the segments』
+remaining memory, and starts thread zero at the ELF entry point. Link
+startup code for untranslated execution, with the entry point accessible
+at its linked address.</p>
+</section>
+<section id="the-virt-machine">
+<h2>The virt machine<a class="headerlink" href="#the-virt-machine" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">-kernel</span> <span class="pre">file</span></code> alone loads a Hexagon ELF into DDR, which starts at
+<code class="docutils literal notranslate"><span class="pre">0x80000000</span></code>, and starts at its ELF entry point.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-bios</span> <span class="pre">file</span></code> alone loads a raw firmware image at the start of DDR and
+starts executing there.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-bios</span></code> with <code class="docutils literal notranslate"><span class="pre">-kernel</span></code> boots the kernel through Hexagon VM host
+firmware, as described in <a class="reference internal" href="#hexagon-vm-boot"><span class="std std-ref">Booting a kernel through Hexagon VM host firmware</span></a>. Both ELF images load at
+their declared physical addresses.</p>
+<p>Otherwise, guest software reads the generated DTB at <code class="docutils literal notranslate"><span class="pre">0x99800000</span></code>.
+<code class="docutils literal notranslate"><span class="pre">-append</span></code> sets its <code class="docutils literal notranslate"><span class="pre">/chosen/bootargs</span></code> property.</p>
+</section>
+<section id="board-specific-machines">
+<h2>Board-specific machines<a class="headerlink" href="#board-specific-machines" title="Link to this heading"></a></h2>
+<p>Both <code class="docutils literal notranslate"><span class="pre">-kernel</span></code> and <code class="docutils literal notranslate"><span class="pre">-bios</span></code> accept Hexagon ELF images. The combinations
+have different meanings:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>選項</p></th>
+<th class="head"><p>Loading and entry</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-kernel</span></code> alone</p></td>
+<td><p>Load segments at ELF physical addresses and start at the ELF entry.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-bios</span></code> alone</p></td>
+<td><p>Load firmware segments at ELF physical addresses and start at its entry.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-bios</span></code> and <code class="docutils literal notranslate"><span class="pre">-kernel</span></code></p></td>
+<td><p>Load firmware normally, relocate the kernel segments into the board’s
+kernel window, and enter firmware through a QEMU boot stub.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The combined case is described in <a class="reference internal" href="#hexagon-vm-boot"><span class="std std-ref">Booting a kernel through Hexagon VM host firmware</span></a>, using the kernel
+base in <a class="reference internal" href="cdsp.html"><span class="doc">Board-specific boot firmware</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-dtb</span> <span class="pre">file</span></code> replaces the generated tree. A nonempty <code class="docutils literal notranslate"><span class="pre">-append</span></code> value
+sets its <code class="docutils literal notranslate"><span class="pre">/chosen/bootargs</span></code>. A replacement tree must describe the
+selected hardware-thread count, actual RAM, and matching device drivers.</p>
+</section>
+<section id="booting-a-kernel-through-hexagon-vm-host-firmware">
+<span id="hexagon-vm-boot"></span><h2>Booting a kernel through Hexagon VM host firmware<a class="headerlink" href="#booting-a-kernel-through-hexagon-vm-host-firmware" title="Link to this heading"></a></h2>
+<p>On the <code class="docutils literal notranslate"><span class="pre">virt</span></code> and board-specific machines, <code class="docutils literal notranslate"><span class="pre">-bios</span></code> with <code class="docutils literal notranslate"><span class="pre">-kernel</span></code>
+starts the kernel through Hexagon VM host firmware. QEMU loads the firmware
+ELF as linked. On <code class="docutils literal notranslate"><span class="pre">virt</span></code>, it also loads the kernel ELF as linked. The
+board-specific machines add their configured kernel base to the kernel ELF’s
+physical load addresses, so those kernels are relative to the start of the
+board’s guest window. QEMU starts thread zero at a boot stub at
+<code class="docutils literal notranslate"><span class="pre">0x99c00000</span></code>. The stub passes the DTB address with the low word in <code class="docutils literal notranslate"><span class="pre">r0</span></code>
+and the high word in <code class="docutils literal notranslate"><span class="pre">r1</span></code>, then jumps to the firmware’s ELF entry point.
+The Hexagon VM host defines the child VM’s register and execution state.</p>
+<p>QEMU places the DTB after the loaded kernel.  QEMU copies it to guest RAM
+before entering the firmware. An optional <code class="docutils literal notranslate"><span class="pre">-initrd</span></code> is placed
+after the DTB base.  <code class="docutils literal notranslate"><span class="pre">-initrd</span></code> requires both <code class="docutils literal notranslate"><span class="pre">-bios</span></code> and <code class="docutils literal notranslate"><span class="pre">-kernel</span></code>.</p>
+</section>
+<section id="console-and-semihosting">
+<h2>Console and semihosting<a class="headerlink" href="#console-and-semihosting" title="Link to this heading"></a></h2>
+<p>SDK simulator programs use semihosting for console I/O. The <code class="docutils literal notranslate"><span class="pre">virt</span></code> and
+board-specific machines also provide a PL011 UART, whose host backend is
+selected with <code class="docutils literal notranslate"><span class="pre">-serial</span></code>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="sdk-programs.html" class="btn btn-neutral float-left" title="Running SDK programs" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="operating-systems.html" class="btn btn-neutral float-right" title="Booting guest operating systems" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, The QEMU Project Developers。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+  
+
+<!-- Empty para to force a blank line after "Built with Sphinx ..." -->
+<p></p>
+
+<p>This documentation is for QEMU version master.</p>
+
+
+<p><a href="../../about/license.html">QEMU and this manual are released under the
+GNU General Public License, version 2.</a></p>
+
+ 
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
