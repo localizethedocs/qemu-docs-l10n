@@ -451,6 +451,11 @@ msgid ""
 "  -tpmdev emulator,id=tpm0,chardev=chrtpm \\\n"
 "  -device tpm-tis-device,tpmdev=tpm0"
 msgstr ""
+"$ qemu-system-riscv64 \\\n"
+"  ... 其他引數 .... \\\n"
+"  -chardev socket,id=chrtpm,path=swtpm-sock \\\n"
+"  -tpmdev emulator,id=tpm0,chardev=chrtpm \\\n"
+"  -device tpm-tis-device,tpmdev=tpm0"
 
 #: ../../../system/riscv/virt.rst:258
 msgid ""
