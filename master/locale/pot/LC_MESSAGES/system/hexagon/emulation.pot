@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: QEMU master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:24+0000\n"
+"POT-Creation-Date: 2026-12-21 18:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -78,4 +78,68 @@ msgid ""
 "See :doc:`../../devel/hexagon-sys` and :doc:`../../devel/hexagon-l2vic` for "
 "system-register, TLB, and interrupt details relevant to OS and firmware "
 "authors."
+msgstr ""
+
+#: ../../../system/hexagon/emulation.rst:38
+msgid "Performance Monitoring Unit (PMU)"
+msgstr ""
+
+#: ../../../system/hexagon/emulation.rst:40
+msgid ""
+"Every Hexagon system machine has a PMU with 12 event counters (``PMUCNT0`` "
+"to ``PMUCNT11``), selected through ``PMUEVTCFG``, ``PMUEVTCFG1``, "
+"``PMUEVTCFG2`` and ``PMUCFG``. The ``GPMUCNT`` and ``UPMUCNT`` aliases are "
+"readable when ``SSR.PE`` is set. Counting is enabled by ``SYSCFG.PM``; while "
+"it is clear, no counting code is generated, so an idle PMU costs nothing."
+msgstr ""
+
+#: ../../../system/hexagon/emulation.rst:46
+msgid ""
+"Only events that follow from decoding and committing packets are counted:"
+msgstr ""
+
+#: ../../../system/hexagon/emulation.rst:48
+msgid "committed packets, in total and per hw thread"
+msgstr ""
+
+#: ../../../system/hexagon/emulation.rst:49
+msgid "scalar loads, stores and memops"
+msgstr ""
+
+#: ../../../system/hexagon/emulation.rst:50
+msgid "HVX packets and the HVX ALU, multiply, shift and permute instructions"
+msgstr ""
+
+#: ../../../system/hexagon/emulation.rst:51
+msgid "HLX packets, loads, stores and the HLX execution slots"
+msgstr ""
+
+#: ../../../system/hexagon/emulation.rst:53
+msgid "When guests select other events the counter does not advance."
+msgstr ""
+
+#: ../../../system/hexagon/emulation.rst:56
+msgid "Limitations"
+msgstr ""
+
+#: ../../../system/hexagon/emulation.rst:58
+msgid ""
+"The hardware threads of a machine share one bank of counters. Events that "
+"have no per-thread variant are summed across all threads."
+msgstr ""
+
+#: ../../../system/hexagon/emulation.rst:60
+msgid ""
+"``PMUCFG`` thread mode and ``PMUSTID`` filtering are stored and read back "
+"but not acted on."
+msgstr ""
+
+#: ../../../system/hexagon/emulation.rst:63
+msgid ""
+"For the full event list and register layout, refer to the `Hexagon V85 PMU "
+"Events reference <https://docs.qualcomm.com/doc/80-N2040-60/topic/pmu-"
+"events.html>`_, the `Hexagon V85 HVX PMU Events reference <https://"
+"docs.qualcomm.com/doc/80-N2040-61/topic/hvx-pmu-events.html>`_ and, for the "
+"HLX events, the `HLX reference manual <https://docs.qualcomm.com/doc/80-"
+"N3040-23/topic/hlx.html>`_."
 msgstr ""

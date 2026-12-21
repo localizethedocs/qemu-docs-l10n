@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: QEMU master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:24+0000\n"
+"POT-Creation-Date: 2026-12-21 18:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -110,40 +110,42 @@ msgstr ""
 msgid "``sa8797p_nsp0``"
 msgstr ""
 
-#: ../../../system/hexagon/cdsp.rst:43
-msgid "``hexagon_loadlinux_<suffix>``"
+#: ../../../system/hexagon/cdsp.rst:46
+msgid "``hexagon_loadlinux_<suffix>``, ``hexagon_minivm_<suffix>``"
 msgstr ""
 
 #: ../../../system/hexagon/cdsp.rst:40
 msgid ""
 "Boots a guest operating system written for the Hexagon VM interface. Despite "
-"the name, it is not specific to Linux. H2 starts the guest from an image "
-"that QEMU has placed at the ``-kernel`` address in the table above."
+"the name, it is not specific to Linux. H2/minivm start the guest from an "
+"image that QEMU has placed at the ``-kernel`` address in the table above."
 msgstr ""
 
-#: ../../../system/hexagon/cdsp.rst:57
+#: ../../../system/hexagon/cdsp.rst:45
+msgid ""
+"For more info on minivm, see <https://github.com/qualcomm/hexagonMVM>. For "
+"more info on H2, see <https://github.com/qualcomm/hexagon-hypervisor>."
+msgstr ""
+
+#: ../../../system/hexagon/cdsp.rst:58
 msgid "``hexagon_booter_<suffix>``"
 msgstr ""
 
-#: ../../../system/hexagon/cdsp.rst:46
+#: ../../../system/hexagon/cdsp.rst:49
 msgid ""
 "Runs H2 user programs.  The booter creates a VM, loads a program that it "
 "reads from the host through semihosting, and waits for the program to exit::"
 msgstr ""
 
-#: ../../../system/hexagon/cdsp.rst:50
+#: ../../../system/hexagon/cdsp.rst:53
 msgid ""
 "qemu-system-hexagon -M qcs6490-cdsp -serial stdio -display none \\\n"
 "    -bios hexagon_booter_qcs6490_cdsp \\\n"
 "    -semihosting-config enable=on,target=native,arg=booter,arg=prog.elf"
 msgstr ""
 
-#: ../../../system/hexagon/cdsp.rst:54
+#: ../../../system/hexagon/cdsp.rst:57
 msgid ""
 "Programs are loaded at ``0xa2000000`` by default; the booter's ``--"
 "guest_base`` option changes this (``arg=--help`` lists its options)."
-msgstr ""
-
-#: ../../../system/hexagon/cdsp.rst:57
-msgid "For more info, see <https://github.com/qualcomm/hexagon-hypervisor>."
 msgstr ""

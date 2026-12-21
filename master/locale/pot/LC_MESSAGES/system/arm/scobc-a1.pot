@@ -1,0 +1,148 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, The QEMU Project Developers
+# This file is distributed under the same license as the QEMU package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: QEMU master\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:12+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../system/arm/scobc-a1.rst:4
+msgid "Space Cubics SC-OBC Module A1 (``scobc-a1``)"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:6
+msgid ""
+"The Space Cubics OBC Module A1 (SC-OBC Module A1) is an on-board computer "
+"module for spacecraft, particularly 3U CubeSats. It is based on a Xilinx "
+"Artix-7 FPGA, which implements an Arm Cortex-M3 as the main CPU."
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:10
+msgid ""
+"The module must be mounted on a base I/O board. The ``scobc-a1`` machine "
+"models only Rev. 2 of the module running the default FPGA image provided by "
+"Space Cubics. The base board and its devices are not modelled."
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:14
+msgid ""
+"The peripherals between ``0x5000_0000`` and ``0x6000_0000`` form the mission "
+"bus, which users can customize by building their own FPGA image."
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:17
+msgid ""
+"Zephyr board documentation is available at https://docs.zephyrproject.org/"
+"latest/boards/sc/scobc_a1/doc/index.html."
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:21
+msgid "Supported devices"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:23
+msgid "Cortex-M3 CPU core"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:24
+msgid "4 MiB HRMEM main memory"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:25
+msgid "HRMEM mirror (``0x6000_0000``)"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:26
+msgid "Xilinx UART Lite console UART (``0x4f01_0000``)"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:27
+msgid ""
+"6 Xilinx UART Lite mission bus UARTs (``0x5000_0000`` - ``0x5005_0000``)"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:30
+msgid "Missing devices"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:32
+msgid ""
+"The following devices are present in the memory map but not implemented:"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:34
+msgid "QSPI controllers for configuration flash, data flash and FRAM"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:35
+msgid "CAN controller"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:36
+msgid "HRMEM ECC and scrubbing registers"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:37
+msgid "System registers"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:38
+msgid "I2C controllers"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:39
+msgid ""
+"System monitor (FPGA watchdog, SEM controller, XADC and board health monitor)"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:41
+msgid "General purpose timer"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:42
+msgid "Mission bus I2C, SPI and GPIO controllers"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:45
+msgid "Serial ports"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:47
+msgid ""
+"The UARTs are connected to the ``-serial`` options in the following order:"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:49
+msgid "``serial0``: console UART (``0x4f01_0000``)"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:50
+msgid ""
+"``serial1`` - ``serial6``: mission bus UART 1 - 6 (``0x5000_0000`` - "
+"``0x5005_0000``)"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:54
+msgid "Boot options"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:56
+msgid ""
+"The machine only supports direct boot into HRMEM. A firmware image can be "
+"loaded with the ``-kernel`` option, for example a Zephyr application built "
+"for the ``scobc_a1`` board:"
+msgstr ""
+
+#: ../../../system/arm/scobc-a1.rst:60
+msgid "$ qemu-system-arm -M scobc-a1 -nographic -kernel zephyr.elf"
+msgstr ""
