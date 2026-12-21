@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: QEMU master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 16:46+0000\n"
+"POT-Creation-Date: 2026-12-21 18:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -459,52 +459,56 @@ msgstr ""
 #: ../../../devel/testing/main.rst:274
 msgid ""
 "To run iotests, make sure QEMU is built successfully, then switch to the "
-"``tests/qemu-iotests`` directory under the build directory, and run ``./"
-"check`` with desired arguments from there."
+"build tree and run the ``tests/qemu-iotests/check`` script via the ``run`` "
+"wrapper which sets up the environment:"
 msgstr ""
 
 #: ../../../devel/testing/main.rst:278
+msgid "./run ./tests/qemu-iotests/check [args]"
+msgstr ""
+
+#: ../../../devel/testing/main.rst:282
 msgid ""
 "By default, \"raw\" format and \"file\" protocol is used; all tests will be "
 "executed, except the unsupported ones. You can override the format and "
 "protocol with arguments:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:282
+#: ../../../devel/testing/main.rst:286
 msgid ""
 "# test with qcow2 format\n"
-"./check -qcow2\n"
+"./run ./tests/qemu-iotests/check -qcow2\n"
 "# or test a different protocol\n"
-"./check -nbd"
+"./run ./tests/qemu-iotests/check -nbd"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:289
+#: ../../../devel/testing/main.rst:293
 msgid "It's also possible to list test numbers explicitly:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:291
+#: ../../../devel/testing/main.rst:295
 msgid ""
 "# run selected cases with qcow2 format\n"
-"./check -qcow2 001 030 153"
+"./run ./tests/qemu-iotests/check -qcow2 001 030 153"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:296
+#: ../../../devel/testing/main.rst:300
 msgid ""
 "Cache mode can be selected with the \"-c\" option, which may help reveal "
 "bugs that are specific to certain cache mode."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:299
+#: ../../../devel/testing/main.rst:303
 msgid ""
-"More options are supported by the ``./check`` script, run ``./check -h`` for "
-"help."
+"More options are supported by the ``check`` script; run ``./tests/qemu-"
+"iotests/check -h`` for help."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:303
+#: ../../../devel/testing/main.rst:307
 msgid "Writing a new test case"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:305
+#: ../../../devel/testing/main.rst:309
 msgid ""
 "Consider writing a tests case when you are making any changes to the block "
 "layer. An iotest case is usually the choice for that. There are already many "
@@ -514,7 +518,7 @@ msgid ""
 "approach is using ``git grep``.)"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:312
+#: ../../../devel/testing/main.rst:316
 msgid ""
 "Usually an iotest case consists of two files. One is an executable that "
 "produces output to stdout and stderr, the other is the expected reference "
@@ -522,7 +526,7 @@ msgid ""
 "``055`` and reference output ``055.out``."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:317
+#: ../../../devel/testing/main.rst:321
 msgid ""
 "In rare cases, when outputs differ between cache mode ``none`` and others, a "
 "``.out.nocache`` file is added. In other cases, when outputs differ between "
@@ -530,21 +534,21 @@ msgid ""
 "respective format names, e.g. ``178.out.qcow2`` and ``178.out.raw``."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:322
+#: ../../../devel/testing/main.rst:326
 msgid ""
 "There isn't a hard rule about how to write a test script, but a new test is "
 "usually a (copy and) modification of an existing case.  There are a few "
 "commonly used ways to create a test:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:326
+#: ../../../devel/testing/main.rst:330
 msgid ""
 "A Bash script. It will make use of several environmental variables related "
 "to the testing procedure, and could source a group of ``common.*`` libraries "
 "for some common helper routines."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:330
+#: ../../../devel/testing/main.rst:334
 msgid ""
 "A Python unittest script. Import ``iotests`` and create a subclass of "
 "``iotests.QMPTestCase``, then call ``iotests.main`` method. The downside of "
@@ -552,7 +556,7 @@ msgid ""
 "harder to debug."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:335
+#: ../../../devel/testing/main.rst:339
 msgid ""
 "A simple Python script without using unittest module. This could also import "
 "``iotests`` for launching QEMU and utilities etc, but it doesn't inherit "
@@ -560,7 +564,7 @@ msgid ""
 "execution. This is a combination of 1 and 2."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:340
+#: ../../../devel/testing/main.rst:344
 msgid ""
 "Pick the language per your preference since both Bash and Python have "
 "comparable library support for invoking and interacting with QEMU programs. "
@@ -568,7 +572,7 @@ msgid ""
 "compatible code."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:345
+#: ../../../devel/testing/main.rst:349
 msgid ""
 "Both Python and Bash frameworks in iotests provide helpers to manage test "
 "images. They can be used to create and clean up images under the test "
@@ -582,17 +586,17 @@ msgid ""
 "consider adding ``locking=off`` option to disable image locking."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:357
+#: ../../../devel/testing/main.rst:361
 msgid "Debugging a test case"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:359
+#: ../../../devel/testing/main.rst:363
 msgid ""
 "The following options to the ``check`` script can be useful when debugging a "
 "failing test:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:362
+#: ../../../devel/testing/main.rst:366
 msgid ""
 "``-gdb`` wraps every QEMU invocation in a ``gdbserver``, which waits for a "
 "connection from a gdb client.  The options given to ``gdbserver`` (e.g. the "
@@ -604,39 +608,39 @@ msgid ""
 "``$GDB_OPTIONS`` is ignored, regardless of whether it is set or not."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:373
+#: ../../../devel/testing/main.rst:377
 msgid ""
 "``-valgrind`` attaches a valgrind instance to QEMU. If it detects warnings, "
 "it will print and save the log in ``$TEST_DIR/<valgrind_pid>.valgrind``. The "
-"final command line will be ``valgrind --log-file=$TEST_DIR/ <valgrind_pid>."
-"valgrind --error-exitcode=99 $QEMU ...``"
+"final command line will be ``valgrind --log-file=$TEST_DIR/ "
+"<valgrind_pid>.valgrind --error-exitcode=99 $QEMU ...``"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:379
+#: ../../../devel/testing/main.rst:383
 msgid ""
 "``-d`` (debug) just increases the logging verbosity, showing for example the "
 "QMP commands and answers."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:382
+#: ../../../devel/testing/main.rst:386
 msgid ""
 "``-p`` (print) redirects QEMU’s stdout and stderr to the test output, "
 "instead of saving it into a log file in ``$TEST_DIR/qemu-machine-"
 "<random_string>``."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:387
+#: ../../../devel/testing/main.rst:391
 msgid "Test case groups"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:389
+#: ../../../devel/testing/main.rst:393
 msgid ""
 "\"Tests may belong to one or more test groups, which are defined in the form "
 "of a comment in the test source file. By convention, test groups are listed "
 "in the second line of the test file, after the \"#!/...\" line, like this:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:393
+#: ../../../devel/testing/main.rst:397
 msgid ""
 "#!/usr/bin/env python3\n"
 "# group: auto quick\n"
@@ -644,15 +648,15 @@ msgid ""
 "..."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:400
+#: ../../../devel/testing/main.rst:404
 msgid ""
-"Another way of defining groups is creating the tests/qemu-iotests/group."
-"local file. This should be used only for downstream (this file should never "
-"appear in upstream). This file may be used for defining some downstream test "
-"groups or for temporarily disabling tests, like this:"
+"Another way of defining groups is creating the tests/qemu-iotests/"
+"group.local file. This should be used only for downstream (this file should "
+"never appear in upstream). This file may be used for defining some "
+"downstream test groups or for temporarily disabling tests, like this:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:405
+#: ../../../devel/testing/main.rst:409
 msgid ""
 "# groups for some company downstream process\n"
 "#\n"
@@ -668,15 +672,15 @@ msgid ""
 "our-ugly-workaround-test down ci"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:420
+#: ../../../devel/testing/main.rst:424
 msgid "Note that the following group names have a special meaning:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:422
+#: ../../../devel/testing/main.rst:426
 msgid "quick: Tests in this group should finish within a few seconds."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:424
+#: ../../../devel/testing/main.rst:428
 msgid ""
 "auto: Tests in this group are used during \"make check\" and should be "
 "runnable in any case. That means they should run with every QEMU binary "
@@ -687,19 +691,19 @@ msgid ""
 "and disk space (since CI pipelines tend to fail otherwise)."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:432
+#: ../../../devel/testing/main.rst:436
 msgid "disabled: Tests in this group are disabled and ignored by check."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:437
+#: ../../../devel/testing/main.rst:441
 msgid "Container based tests"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:440
+#: ../../../devel/testing/main.rst:444
 msgid "Introduction"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:442
+#: ../../../devel/testing/main.rst:446
 msgid ""
 "The container testing framework in QEMU utilizes public images to build and "
 "test QEMU in predefined and widely accessible Linux environments. This makes "
@@ -710,17 +714,17 @@ msgid ""
 "automatically run on whichever is configured."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:451
+#: ../../../devel/testing/main.rst:455
 msgid ""
 "The container images are also used to augment the generation of tests for "
 "testing TCG. See :ref:`checktcg-ref` for more details."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:455
+#: ../../../devel/testing/main.rst:459
 msgid "Docker Prerequisites"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:457
+#: ../../../devel/testing/main.rst:461
 msgid ""
 "Install \"docker\" with the system package manager and start the Docker "
 "service on your development machine, then make sure you have the privilege "
@@ -728,7 +732,7 @@ msgid ""
 "docker`` command or login as root. For example:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:462
+#: ../../../devel/testing/main.rst:466
 msgid ""
 "$ sudo yum install docker\n"
 "$ # or `apt-get install docker` for Ubuntu, etc.\n"
@@ -736,98 +740,98 @@ msgid ""
 "$ sudo docker ps"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:469 ../../../devel/testing/main.rst:495
+#: ../../../devel/testing/main.rst:473 ../../../devel/testing/main.rst:499
 msgid ""
 "The last command should print an empty table, to verify the system is ready."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:471
+#: ../../../devel/testing/main.rst:475
 msgid ""
 "An alternative method to set up permissions is by adding the current user to "
 "\"docker\" group and making the docker daemon socket file (by default ``/var/"
 "run/docker.sock``) accessible to the group:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:475
+#: ../../../devel/testing/main.rst:479
 msgid ""
 "$ sudo groupadd docker\n"
 "$ sudo usermod $USER -a -G docker\n"
 "$ sudo chown :docker /var/run/docker.sock"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:481
+#: ../../../devel/testing/main.rst:485
 msgid ""
 "Note that any one of above configurations makes it possible for the user to "
 "exploit the whole host with Docker bind mounting or other privileged "
 "operations.  So only do it on development machines."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:486
+#: ../../../devel/testing/main.rst:490
 msgid "Podman Prerequisites"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:488
+#: ../../../devel/testing/main.rst:492
 msgid "Install \"podman\" with the system package manager."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:490
+#: ../../../devel/testing/main.rst:494
 msgid ""
 "$ sudo dnf install podman\n"
 "$ podman ps"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:498 ../../../devel/testing/main.rst:875
+#: ../../../devel/testing/main.rst:502 ../../../devel/testing/main.rst:879
 msgid "Quickstart"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:500
+#: ../../../devel/testing/main.rst:504
 msgid ""
 "From source tree, type ``make docker-help`` to see the help. Testing can be "
 "started without configuring or building QEMU (``configure`` and ``make`` are "
 "done in the container, with parameters defined by the make target):"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:505
+#: ../../../devel/testing/main.rst:509
 msgid "make docker-test-build@debian"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:509
+#: ../../../devel/testing/main.rst:513
 msgid ""
 "This will create a container instance using the ``debian`` image (the image "
 "is downloaded and initialized automatically), in which the ``test-build`` "
 "job is executed."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:514
+#: ../../../devel/testing/main.rst:518
 msgid "Registry"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:516
+#: ../../../devel/testing/main.rst:520
 msgid ""
-"The QEMU project has a container registry hosted by GitLab at ``registry."
-"gitlab.com/qemu-project/qemu`` which will automatically be used to pull in "
-"pre-built layers. This avoids unnecessary strain on the distro archives "
-"created by multiple developers running the same container build steps over "
-"and over again. This can be overridden locally by using the ``NOCACHE`` "
-"build option:"
+"The QEMU project has a container registry hosted by GitLab at "
+"``registry.gitlab.com/qemu-project/qemu`` which will automatically be used "
+"to pull in pre-built layers. This avoids unnecessary strain on the distro "
+"archives created by multiple developers running the same container build "
+"steps over and over again. This can be overridden locally by using the "
+"``NOCACHE`` build option:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:523
+#: ../../../devel/testing/main.rst:527
 msgid "make docker-image-debian-arm64-cross NOCACHE=1"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:528
+#: ../../../devel/testing/main.rst:532
 msgid "Images"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:530
+#: ../../../devel/testing/main.rst:534
 msgid ""
 "Along with many other images, the ``debian`` image is defined in a "
 "Dockerfile in ``tests/docker/dockerfiles/``, called ``debian.docker``. "
 "``make docker-help`` command will list all the available images."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:534
+#: ../../../devel/testing/main.rst:538
 msgid ""
 "A ``.pre`` script can be added beside the ``.docker`` file, which will be "
 "executed before building the image under the build context directory. This "
@@ -836,7 +840,7 @@ msgid ""
 "containers work."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:539
+#: ../../../devel/testing/main.rst:543
 msgid ""
 "Most of the existing Dockerfiles were written by hand, simply by creating a "
 "a new ``.docker`` file under the ``tests/docker/dockerfiles/`` directory. "
@@ -844,17 +848,17 @@ msgid ""
 "different containers."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:544
+#: ../../../devel/testing/main.rst:548
 msgid ""
 "Thus going forward, QEMU is aiming to automatically generate the Dockerfiles "
 "using the ``lcitool`` program provided by the ``libvirt-ci`` project:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:547
+#: ../../../devel/testing/main.rst:551
 msgid "https://gitlab.com/libvirt/libvirt-ci"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:549
+#: ../../../devel/testing/main.rst:553
 msgid ""
 "``libvirt-ci`` contains an ``lcitool`` program as well as a list of mappings "
 "to distribution package names for a wide variety of third party projects.  "
@@ -864,67 +868,67 @@ msgid ""
 "environments (dockerfiles) that are consistent across OS distribution."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:559
+#: ../../../devel/testing/main.rst:563
 msgid "Adding new build pre-requisites"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:561
+#: ../../../devel/testing/main.rst:565
 msgid ""
 "When preparing a patch series that adds a new build pre-requisite to QEMU, "
 "the prerequisites should to be added to ``tests/lcitool/projects/qemu.yml`` "
 "in order to make the dependency available in the CI build environments."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:566
+#: ../../../devel/testing/main.rst:570
 msgid ""
 "In the simple case where the pre-requisite is already known to ``libvirt-"
 "ci`` the following steps are needed:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:569
+#: ../../../devel/testing/main.rst:573
 msgid "Edit ``tests/lcitool/projects/qemu.yml`` and add the pre-requisite"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:571
+#: ../../../devel/testing/main.rst:575
 msgid ""
 "Run ``make lcitool-refresh`` to re-generate all relevant build environment "
 "manifests"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:574
+#: ../../../devel/testing/main.rst:578
 msgid ""
 "It may be that ``libvirt-ci`` does not know about the new pre-requisite. If "
 "that is the case, some extra preparation steps will be required first to "
 "contribute the mapping to the ``libvirt-ci`` project:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:578 ../../../devel/testing/main.rst:634
+#: ../../../devel/testing/main.rst:582 ../../../devel/testing/main.rst:638
 msgid "Fork the ``libvirt-ci`` project on gitlab"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:580
+#: ../../../devel/testing/main.rst:584
 msgid ""
-"Add an entry for the new build prerequisite to ``lcitool/facts/mappings."
-"yml``, listing its native package name on as many OS distros as practical.  "
-"Run ``python -m pytest --regenerate-output`` and check that the changes are "
-"correct."
+"Add an entry for the new build prerequisite to ``lcitool/facts/"
+"mappings.yml``, listing its native package name on as many OS distros as "
+"practical.  Run ``python -m pytest --regenerate-output`` and check that the "
+"changes are correct."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:585
+#: ../../../devel/testing/main.rst:589
 msgid ""
 "Commit the ``mappings.yml`` change together with the regenerated test files, "
 "and submit a merge request to the ``libvirt-ci`` project. Please note in the "
 "description that this is a new build pre-requisite desired for use with QEMU."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:590 ../../../devel/testing/main.rst:651
+#: ../../../devel/testing/main.rst:594 ../../../devel/testing/main.rst:655
 msgid ""
 "CI pipeline will run to validate that the changes to ``mappings.yml`` are "
 "correct, by attempting to install the newly listed package on all OS "
 "distributions supported by ``libvirt-ci``."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:594
+#: ../../../devel/testing/main.rst:598
 msgid ""
 "Once the merge request is accepted, go back to QEMU and update the ``tests/"
 "lcitool/libvirt-ci`` submodule to point to a commit that contains the "
@@ -932,16 +936,16 @@ msgid ""
 "refresh``."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:599
+#: ../../../devel/testing/main.rst:603
 msgid ""
 "Please also trigger gitlab container generation pipelines on your change for "
 "as many OS distros as practical to make sure that there are no obvious "
-"breakages when adding the new pre-requisite. Please see `CI <https://www."
-"qemu.org/docs/master/devel/ci.html>`__ documentation page on how to trigger "
-"gitlab CI pipelines on your change."
+"breakages when adding the new pre-requisite. Please see `CI <https://"
+"www.qemu.org/docs/master/devel/ci.html>`__ documentation page on how to "
+"trigger gitlab CI pipelines on your change."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:605
+#: ../../../devel/testing/main.rst:609
 msgid ""
 "For enterprise distros that default to old, end-of-life versions of the "
 "Python runtime, QEMU uses a separate set of mappings that work with more "
@@ -950,47 +954,47 @@ msgid ""
 "a Python library or tool."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:613
+#: ../../../devel/testing/main.rst:617
 msgid "Adding new OS distros"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:615
+#: ../../../devel/testing/main.rst:619
 msgid ""
 "In some cases ``libvirt-ci`` will not know about the OS distro that is "
 "desired to be tested. Before adding a new OS distro, discuss the proposed "
 "addition:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:619
+#: ../../../devel/testing/main.rst:623
 msgid ""
 "Send a mail to qemu-devel, copying people listed in the MAINTAINERS file for "
 "``Build and test automation``."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:622
+#: ../../../devel/testing/main.rst:626
 msgid ""
 "There are limited CI compute resources available to QEMU, so the cost/"
 "benefit tradeoff of adding new OS distros needs to be considered."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:625
+#: ../../../devel/testing/main.rst:629
 msgid ""
 "File an issue at https://gitlab.com/libvirt/libvirt-ci/-/issues pointing to "
 "the qemu-devel mail thread in the archives."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:628
+#: ../../../devel/testing/main.rst:632
 msgid ""
 "This alerts other people who might be interested in the work to avoid "
 "duplication, as well as to get feedback from libvirt-ci maintainers on any "
 "tips to ease the addition"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:632
+#: ../../../devel/testing/main.rst:636
 msgid "Assuming there is agreement to add a new OS distro then"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:636
+#: ../../../devel/testing/main.rst:640
 msgid ""
 "Add metadata under ``lcitool/facts/targets/`` for the new OS distro. There "
 "might be code changes required if the OS distro uses a package format not "
@@ -998,7 +1002,7 @@ msgid ""
 "issue is filed."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:641
+#: ../../../devel/testing/main.rst:645
 msgid ""
 "Edit the ``lcitool/facts/mappings.yml`` change to add entries for the new "
 "OS, listing the native package names for as many packages as practical.  Run "
@@ -1006,25 +1010,25 @@ msgid ""
 "correct."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:646
+#: ../../../devel/testing/main.rst:650
 msgid ""
 "Commit the changes to ``lcitool/facts`` and the regenerated test files, and "
 "submit a merge request to the ``libvirt-ci`` project. Please note in the "
 "description that this is a new build pre-requisite desired for use with QEMU"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:655
+#: ../../../devel/testing/main.rst:659
 msgid ""
 "Once the merge request is accepted, go back to QEMU and update the ``libvirt-"
 "ci`` submodule to point to a commit that contains the ``mappings.yml`` "
 "update."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:661
+#: ../../../devel/testing/main.rst:665
 msgid "Tests"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:663
+#: ../../../devel/testing/main.rst:667
 msgid ""
 "Different tests are added to cover various configurations to build and test "
 "QEMU.  Docker tests are the executables under ``tests/docker`` named ``test-"
@@ -1033,31 +1037,31 @@ msgid ""
 "source and build it."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:669
+#: ../../../devel/testing/main.rst:673
 msgid "The full list of tests is printed in the ``make docker-help`` help."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:672
+#: ../../../devel/testing/main.rst:676
 msgid "Debugging a Docker test failure"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:674
+#: ../../../devel/testing/main.rst:678
 msgid ""
 "When CI tasks, maintainers or yourself report a Docker test failure, follow "
 "the below steps to debug it:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:677
+#: ../../../devel/testing/main.rst:681
 msgid ""
 "Locally reproduce the failure with the reported command line. E.g. run "
 "``make docker-test-mingw@fedora-win64-cross J=8``."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:679
+#: ../../../devel/testing/main.rst:683
 msgid "Add \"V=1\" to the command line, try again, to see the verbose output."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:680
+#: ../../../devel/testing/main.rst:684
 msgid ""
 "Further add \"DEBUG=1\" to the command line. This will pause in a shell "
 "prompt in the container right before testing starts. You could either "
@@ -1065,99 +1069,99 @@ msgid ""
 "the Docker testing continue."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:684
+#: ../../../devel/testing/main.rst:688
 msgid ""
 "If you press :kbd:`Ctrl+d`, the same building and testing procedure will "
 "begin, and will hopefully run into the error again. After that, you will be "
 "dropped to the prompt for debug."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:689
+#: ../../../devel/testing/main.rst:693
 msgid "Options"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:691
+#: ../../../devel/testing/main.rst:695
 msgid ""
 "Various options can be used to affect how Docker tests are done. The full "
 "list is in the ``make docker`` help text. The frequently used ones are:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:694
+#: ../../../devel/testing/main.rst:698
 msgid ""
 "``V=1``: the same as in top level ``make``. It will be propagated to the "
 "container and enable verbose output."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:696
+#: ../../../devel/testing/main.rst:700
 msgid ""
 "``J=$N``: the number of parallel tasks in make commands in the container, "
 "similar to the ``-j $N`` option in top level ``make``. (The ``-j`` option in "
 "top level ``make`` will not be propagated into the container.)"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:699
+#: ../../../devel/testing/main.rst:703
 msgid ""
 "``DEBUG=1``: enables debug. See the previous \"Debugging a Docker test "
 "failure\" section."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:703
+#: ../../../devel/testing/main.rst:707
 msgid "Thread Sanitizer"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:705
+#: ../../../devel/testing/main.rst:709
 msgid ""
 "Thread Sanitizer (TSan) is a tool which can detect data races.  QEMU "
 "supports building and testing with this tool."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:708
+#: ../../../devel/testing/main.rst:712
 msgid "For more information on TSan:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:710
+#: ../../../devel/testing/main.rst:714
 msgid "https://github.com/google/sanitizers/wiki/ThreadSanitizerCppManual"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:713
+#: ../../../devel/testing/main.rst:717
 msgid "Thread Sanitizer in Docker"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:714
+#: ../../../devel/testing/main.rst:718
 msgid ""
 "TSan is currently supported in all our host docker images (for instance, "
 "ubuntu2404)."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:716
+#: ../../../devel/testing/main.rst:720
 msgid "The test-tsan test will build using TSan and then run make check."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:718
+#: ../../../devel/testing/main.rst:722
 msgid "make docker-test-tsan@ubuntu2404"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:722
+#: ../../../devel/testing/main.rst:726
 msgid "TSan warnings under docker are placed in files located at build/tsan/."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:724
+#: ../../../devel/testing/main.rst:728
 msgid ""
 "We recommend using DEBUG=1 to allow launching the test from inside the "
 "docker, and to allow review of the warnings generated by TSan."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:728
+#: ../../../devel/testing/main.rst:732
 msgid "Building and Testing with TSan"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:730
+#: ../../../devel/testing/main.rst:734
 msgid ""
 "It is possible to build and test with TSan, with a few additional steps. "
 "These steps are normally done automatically in the docker."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:733
+#: ../../../devel/testing/main.rst:737
 msgid ""
 "TSan is supported for clang and gcc. One particularity of sanitizers is that "
 "all the code, including shared objects dependencies, should be built with "
@@ -1165,11 +1169,11 @@ msgid ""
 "instance) will not be recognized, and will lead to false positives."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:739
+#: ../../../devel/testing/main.rst:743
 msgid "To build a tsan version of glib:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:741
+#: ../../../devel/testing/main.rst:745
 msgid ""
 "$ git clone --depth=1 --branch=2.81.0 https://github.com/GNOME/glib.git\n"
 "$ cd glib\n"
@@ -1177,21 +1181,21 @@ msgid ""
 "$ ninja -C build"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:748
+#: ../../../devel/testing/main.rst:752
 msgid "To configure the build for TSan:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:750
+#: ../../../devel/testing/main.rst:754
 msgid ""
 "../configure --enable-tsan \\\n"
 "             --disable-werror --extra-cflags=\"-O0\""
 msgstr ""
 
-#: ../../../devel/testing/main.rst:755
+#: ../../../devel/testing/main.rst:759
 msgid "When executing qemu, don't forget to point to tsan glib:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:757
+#: ../../../devel/testing/main.rst:761
 msgid ""
 "$ glib_dir=/path/to/glib\n"
 "$ export LD_LIBRARY_PATH=$glib_dir/build/gio:$glib_dir/build/glib:$glib_dir/"
@@ -1201,25 +1205,25 @@ msgid ""
 "$ qemu-system-x86_64 ..."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:765
+#: ../../../devel/testing/main.rst:769
 msgid ""
 "The runtime behavior of TSAN is controlled by the TSAN_OPTIONS environment "
 "variable."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:768
+#: ../../../devel/testing/main.rst:772
 msgid "More information on the TSAN_OPTIONS can be found here:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:770 ../../../devel/testing/main.rst:810
+#: ../../../devel/testing/main.rst:774 ../../../devel/testing/main.rst:814
 msgid "https://github.com/google/sanitizers/wiki/ThreadSanitizerFlags"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:772
+#: ../../../devel/testing/main.rst:776
 msgid "For example:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:774
+#: ../../../devel/testing/main.rst:778
 msgid ""
 "export TSAN_OPTIONS=suppressions=<path to qemu>/tests/tsan/suppressions.tsan "
 "\\\n"
@@ -1227,7 +1231,7 @@ msgid ""
 "                    log_path=<build path>/tsan/tsan_warning"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:780
+#: ../../../devel/testing/main.rst:784
 msgid ""
 "The above exitcode=0 has TSan continue without error if any warnings are "
 "found. This allows for running the test and then checking the warnings "
@@ -1235,11 +1239,11 @@ msgid ""
 "exitcode=66."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:787
+#: ../../../devel/testing/main.rst:791
 msgid "TSan Suppressions"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:788
+#: ../../../devel/testing/main.rst:792
 msgid ""
 "Keep in mind that for any data race warning, although there might be a data "
 "race detected by TSan, there might be no actual bug here.  TSan provides "
@@ -1248,43 +1252,43 @@ msgid ""
 "than suppress the warning."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:794
+#: ../../../devel/testing/main.rst:798
 msgid "A few important files for suppressing warnings are:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:796
+#: ../../../devel/testing/main.rst:800
 msgid ""
 "tests/tsan/suppressions.tsan - Has TSan warnings we wish to suppress at "
 "runtime. The comment on each suppression will typically indicate why we are "
 "suppressing it.  More information on the file format can be found here:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:800
+#: ../../../devel/testing/main.rst:804
 msgid "https://github.com/google/sanitizers/wiki/ThreadSanitizerSuppressions"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:802
+#: ../../../devel/testing/main.rst:806
 msgid ""
 "tests/tsan/ignore.tsan - Has TSan warnings we wish to disable at compile "
 "time for test or debug. Add flags to configure to enable:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:806
+#: ../../../devel/testing/main.rst:810
 msgid ""
 "\"--extra-cflags=-fsanitize-blacklist=<src path>/tests/tsan/ignore.tsan\""
 msgstr ""
 
-#: ../../../devel/testing/main.rst:808
+#: ../../../devel/testing/main.rst:812
 msgid ""
 "More information on the file format can be found here under \"Blacklist "
 "Format\":"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:813
+#: ../../../devel/testing/main.rst:817
 msgid "TSan Annotations"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:814
+#: ../../../devel/testing/main.rst:818
 msgid ""
 "include/qemu/tsan.h defines annotations.  See this file for more "
 "descriptions of the annotations themselves.  Annotations can be used to "
@@ -1292,34 +1296,34 @@ msgid ""
 "proper relationships between accesses of data."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:819
+#: ../../../devel/testing/main.rst:823
 msgid "Annotation examples can be found here:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:821
+#: ../../../devel/testing/main.rst:825
 msgid "https://github.com/llvm/llvm-project/tree/master/compiler-rt/test/tsan/"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:823
+#: ../../../devel/testing/main.rst:827
 msgid ""
 "Good files to start with are: annotate_happens_before.cpp and ignore_race.cpp"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:825
+#: ../../../devel/testing/main.rst:829
 msgid "The full set of annotations can be found here:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:827
+#: ../../../devel/testing/main.rst:831
 msgid ""
 "https://github.com/llvm/llvm-project/blob/master/compiler-rt/lib/tsan/rtl/"
 "tsan_interface_ann.cpp"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:830
+#: ../../../devel/testing/main.rst:834
 msgid "docker-binfmt-image-debian-% targets"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:832
+#: ../../../devel/testing/main.rst:836
 msgid ""
 "It is possible to combine Debian's bootstrap scripts with a configured "
 "``binfmt_misc`` to bootstrap a number of Debian's distros including "
@@ -1328,11 +1332,11 @@ msgid ""
 "than manually invoking chroot."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:839
+#: ../../../devel/testing/main.rst:843
 msgid "Setting up ``binfmt_misc``"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:841
+#: ../../../devel/testing/main.rst:845
 msgid ""
 "You can use the script ``qemu-binfmt-conf.sh`` to configure a QEMU user "
 "binary to automatically run binaries for the foreign architecture. While the "
@@ -1344,15 +1348,15 @@ msgid ""
 "persistent`` flag."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:851
+#: ../../../devel/testing/main.rst:855
 msgid "Example invocation"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:853
+#: ../../../devel/testing/main.rst:857
 msgid "For example to setup the HPPA ports builds of Debian::"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:855
+#: ../../../devel/testing/main.rst:859
 msgid ""
 "make docker-binfmt-image-debian-sid-hppa \\\n"
 "  DEB_TYPE=sid DEB_ARCH=hppa \\\n"
@@ -1361,7 +1365,7 @@ msgid ""
 "  EXECUTABLE=(pwd)/qemu-hppa V=1"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:861
+#: ../../../devel/testing/main.rst:865
 msgid ""
 "The ``DEB_`` variables are substitutions used by ``debian-bootstrap.pre`` "
 "which is called to do the initial debootstrap of the rootfs before it is "
@@ -1369,18 +1373,18 @@ msgid ""
 "final image will be tagged as ``qemu/debian-sid-hppa``."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:868
+#: ../../../devel/testing/main.rst:872
 msgid "VM testing"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:870
+#: ../../../devel/testing/main.rst:874
 msgid ""
 "This test suite contains scripts that bootstrap various guest images that "
 "have necessary packages to build QEMU. The basic usage is documented in "
 "``Makefile`` help which is displayed with ``make vm-help``."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:877
+#: ../../../devel/testing/main.rst:881
 msgid ""
 "Run ``make vm-help`` to list available make targets. Invoke a specific make "
 "command to run build test in an image. For example, ``make vm-build-"
@@ -1390,7 +1394,7 @@ msgid ""
 "``./tests/vm/`` under the working directory."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:884
+#: ../../../devel/testing/main.rst:888
 msgid ""
 "Note: images created by the scripts accept a well-known RSA key pair for SSH "
 "access, so they SHOULD NOT be exposed to external interfaces if you are "
@@ -1398,56 +1402,56 @@ msgid ""
 "exploiting a QEMU security bug to compromise the host."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:890
+#: ../../../devel/testing/main.rst:894
 msgid "QEMU binaries"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:892
+#: ../../../devel/testing/main.rst:896
 msgid ""
 "By default, ``qemu-system-x86_64`` is searched in $PATH to run the guest. If "
 "there isn't one, or if it is older than 2.10, the test won't work. In this "
 "case, provide the QEMU binary in env var: ``QEMU=/path/to/qemu-2.10+``."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:896
+#: ../../../devel/testing/main.rst:900
 msgid ""
 "Likewise the path to ``qemu-img`` can be set in QEMU_IMG environment "
 "variable."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:899
+#: ../../../devel/testing/main.rst:903
 msgid "Make jobs"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:901
+#: ../../../devel/testing/main.rst:905
 msgid ""
 "The ``-j$X`` option in the make command line is not propagated into the VM, "
 "specify ``J=$X`` to control the make jobs in the guest."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:905
+#: ../../../devel/testing/main.rst:909
 msgid "Debugging"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:907
+#: ../../../devel/testing/main.rst:911
 msgid ""
 "Add ``DEBUG=1`` and/or ``V=1`` to the make command to allow interactive "
 "debugging and verbose output. If this is not enough, see the next section. "
 "``V=1`` will be propagated down into the make jobs in the guest."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:912
+#: ../../../devel/testing/main.rst:916
 msgid "Manual invocation"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:914
+#: ../../../devel/testing/main.rst:918
 msgid ""
 "Each guest script is an executable script with the same command line "
 "options. For example to work with the netbsd guest, use ``$QEMU_SRC/tests/vm/"
 "netbsd``:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:917
+#: ../../../devel/testing/main.rst:921
 msgid ""
 "$ cd $QEMU_SRC/tests/vm\n"
 "\n"
@@ -1467,64 +1471,64 @@ msgid ""
 "$ ./netbsd --interactive --image /var/tmp/netbsd.img sh"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:936
+#: ../../../devel/testing/main.rst:940
 msgid "Adding new guests"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:938
+#: ../../../devel/testing/main.rst:942
 msgid "Please look at existing guest scripts for how to add new guests."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:940
+#: ../../../devel/testing/main.rst:944
 msgid ""
 "Most importantly, create a subclass of BaseVM and implement "
 "``build_image()`` method and define ``BUILD_SCRIPT``, then finally call "
 "``basevm.main()`` from the script's ``main()``."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:944
+#: ../../../devel/testing/main.rst:948
 msgid ""
 "Usually in ``build_image()``, a template image is downloaded from a "
 "predefined URL. ``BaseVM._download_with_cache()`` takes care of the cache "
 "and the checksum, so consider using it."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:948
+#: ../../../devel/testing/main.rst:952
 msgid ""
 "Once the image is downloaded, users, SSH server and QEMU build deps should "
 "be set up:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:951
+#: ../../../devel/testing/main.rst:955
 msgid "Root password set to ``BaseVM.ROOT_PASS``"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:952
+#: ../../../devel/testing/main.rst:956
 msgid ""
-"User ``BaseVM.GUEST_USER`` is created, and password set to ``BaseVM."
-"GUEST_PASS``"
+"User ``BaseVM.GUEST_USER`` is created, and password set to "
+"``BaseVM.GUEST_PASS``"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:954
+#: ../../../devel/testing/main.rst:958
 msgid ""
-"SSH service is enabled and started on boot, ``$QEMU_SRC/tests/keys/id_rsa."
-"pub`` is added to ssh's ``authorized_keys`` file of both root and the normal "
-"user"
+"SSH service is enabled and started on boot, ``$QEMU_SRC/tests/keys/"
+"id_rsa.pub`` is added to ssh's ``authorized_keys`` file of both root and the "
+"normal user"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:957
+#: ../../../devel/testing/main.rst:961
 msgid ""
 "DHCP client service is enabled and started on boot, so that it can "
 "automatically configure the virtio-net-pci NIC and communicate with QEMU "
 "user net (10.0.2.2)"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:960
+#: ../../../devel/testing/main.rst:964
 msgid ""
 "Necessary packages are installed to untar the source tarball and build QEMU"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:963
+#: ../../../devel/testing/main.rst:967
 msgid ""
 "Write a proper ``BUILD_SCRIPT`` template, which should be a shell script "
 "that untars a raw virtio-blk block device, which is the tarball data blob of "
@@ -1532,64 +1536,64 @@ msgid ""
 "also recommended."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:969
+#: ../../../devel/testing/main.rst:973
 msgid "Image fuzzer testing"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:971
+#: ../../../devel/testing/main.rst:975
 msgid ""
 "An image fuzzer was added to exercise format drivers. Currently only qcow2 "
 "is supported. To start the fuzzer, run"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:974
+#: ../../../devel/testing/main.rst:978
 msgid ""
 "tests/image-fuzzer/runner.py -c '[[\"qemu-img\", \"info\", \"$test_img\"]]' /"
 "tmp/test qcow2"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:978
+#: ../../../devel/testing/main.rst:982
 msgid ""
 "Alternatively, some command different from ``qemu-img info`` can be tested, "
 "by changing the ``-c`` option."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:982
+#: ../../../devel/testing/main.rst:986
 msgid "Functional tests using Python"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:984
+#: ../../../devel/testing/main.rst:988
 msgid ""
 "A functional test focuses on the functional requirement of the software, "
 "attempting to find errors like incorrect functions, interface errors, "
 "behavior errors, and initialization and termination errors [3]_."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:988
+#: ../../../devel/testing/main.rst:992
 msgid ""
 "The ``tests/functional`` directory hosts functional tests written in Python. "
 "You can run the functional tests simply by executing:"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:991
+#: ../../../devel/testing/main.rst:995
 msgid "make check-functional"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:995
+#: ../../../devel/testing/main.rst:999
 msgid "See :ref:`checkfunctional-ref` for more details."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:997
+#: ../../../devel/testing/main.rst:1001
 msgid ""
 "The harness for the functional tests also honours the ``TIMEOUT_MULTIPLIER`` "
 "environment variable."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1003
+#: ../../../devel/testing/main.rst:1007
 msgid "Testing with \"make check-tcg\""
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1005
+#: ../../../devel/testing/main.rst:1009
 msgid ""
 "The check-tcg tests are intended for simple smoke tests of both linux-user "
 "and softmmu TCG functionality. However to build test programs for guest "
@@ -1597,11 +1601,11 @@ msgid ""
 "supports cross compilers you can do something as simple as::"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1011
+#: ../../../devel/testing/main.rst:1015
 msgid "apt install gcc-aarch64-linux-gnu"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1013
+#: ../../../devel/testing/main.rst:1017
 msgid ""
 "The configure script will automatically pick up their presence. Sometimes "
 "compilers have slightly odd names so the availability of them can be "
@@ -1609,17 +1613,17 @@ msgid ""
 "in question, for example::"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1018
+#: ../../../devel/testing/main.rst:1022
 msgid "$(configure) --cross-cc-aarch64=aarch64-cc"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1020
+#: ../../../devel/testing/main.rst:1024
 msgid ""
 "There is also a ``--cross-cc-cflags-ARCH`` flag in case additional compiler "
 "flags are needed to build for a given target."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1023
+#: ../../../devel/testing/main.rst:1027
 msgid ""
 "If you have the ability to run containers as the user the build system will "
 "automatically use them where no system compiler is available. For "
@@ -1631,87 +1635,87 @@ msgid ""
 "the LTS distros we support for QEMU itself."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1033
+#: ../../../devel/testing/main.rst:1037
 msgid "See :ref:`container-ref` for more details."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1036
+#: ../../../devel/testing/main.rst:1040
 msgid "Running subset of tests"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1038
+#: ../../../devel/testing/main.rst:1042
 msgid "You can build and run the TCG tests using respectively::"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1040
+#: ../../../devel/testing/main.rst:1044
 msgid ""
 "make tcg-tests\n"
 "make check-tcg-$TARGET"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1043
+#: ../../../devel/testing/main.rst:1047
 msgid "Or for a single target::"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1045
+#: ../../../devel/testing/main.rst:1049
 msgid ""
 "make tcg-tests-$TARGET\n"
 "make check-tcg-$TARGET"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1048
+#: ../../../devel/testing/main.rst:1052
 msgid ""
 "Adding ``V=1`` to the invocation will show the details of how to invoke QEMU "
 "for the test which is useful for debugging tests."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1051 ../../../devel/testing/main.rst:1063
+#: ../../../devel/testing/main.rst:1055 ../../../devel/testing/main.rst:1067
 msgid "Tests can also be run using directly meson test::"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1053
+#: ../../../devel/testing/main.rst:1057
 msgid ""
 "./run meson test --suite tcg\n"
 "./run meson test --suite tcg-$TARGET"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1056
+#: ../../../devel/testing/main.rst:1060
 msgid "Tests can be listed using::"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1058
+#: ../../../devel/testing/main.rst:1062
 msgid "./run meson test --suite tcg --list"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1061
+#: ../../../devel/testing/main.rst:1065
 msgid "Running individual tests"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1065
+#: ../../../devel/testing/main.rst:1069
 msgid "./run meson test $TARGET-$TEST"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1067
+#: ../../../devel/testing/main.rst:1071
 msgid "For instance::"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1069
+#: ../../../devel/testing/main.rst:1073
 msgid "./run meson test aarch64-softmmu-hello"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1071
+#: ../../../devel/testing/main.rst:1075
 msgid "Test command and output can be accessed by using verbose flag::"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1073
+#: ../../../devel/testing/main.rst:1077
 msgid "./run meson test aarch64-softmmu-hello --verbose"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1076
+#: ../../../devel/testing/main.rst:1080
 msgid "TCG test dependencies"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1078
+#: ../../../devel/testing/main.rst:1082
 msgid ""
 "The TCG tests are deliberately very light on dependencies and are either "
 "totally bare with minimal gcc lib support (for system-mode tests) or just "
@@ -1719,21 +1723,21 @@ msgid ""
 "work with additional libraries can be challenging."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1084
+#: ../../../devel/testing/main.rst:1088
 msgid "Other TCG Tests"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1086
+#: ../../../devel/testing/main.rst:1090
 msgid ""
 "There are a number of out-of-tree test suites that are used for more "
 "extensive testing of processor features."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1090
+#: ../../../devel/testing/main.rst:1094
 msgid "KVM Unit Tests"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1092
+#: ../../../devel/testing/main.rst:1096
 msgid ""
 "The KVM unit tests are designed to run as a Guest OS under KVM but there is "
 "no reason why they can't exercise the TCG as well. It provides a minimal OS "
@@ -1741,15 +1745,15 @@ msgid ""
 "a special device::"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1097
+#: ../../../devel/testing/main.rst:1101
 msgid "https://git.kernel.org/pub/scm/virt/kvm/kvm-unit-tests.git"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1100
+#: ../../../devel/testing/main.rst:1104
 msgid "Linux Test Project"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1102
+#: ../../../devel/testing/main.rst:1106
 msgid ""
 "The LTP is focused on exercising the syscall interface of a Linux kernel. It "
 "checks that syscalls behave as documented and strives to exercise as many "
@@ -1757,46 +1761,46 @@ msgid ""
 "QEMU's linux-user code::"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1107
+#: ../../../devel/testing/main.rst:1111
 msgid "https://linux-test-project.github.io/"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1110
+#: ../../../devel/testing/main.rst:1114
 msgid "GCC gcov support"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1112
+#: ../../../devel/testing/main.rst:1116
 msgid ""
 "``gcov`` is a GCC tool to analyze the testing coverage by instrumenting the "
 "tested code. To use it, configure QEMU with ``--enable-gcov`` option and "
 "build. Then run the tests as usual."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1116
+#: ../../../devel/testing/main.rst:1120
 msgid ""
 "If you want to gather coverage information on a single test the ``make clean-"
 "gcda`` target can be used to delete any existing coverage information before "
 "running a single test."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1120
+#: ../../../devel/testing/main.rst:1124
 msgid ""
 "You can generate a HTML coverage report by executing ``make coverage-html`` "
 "which will create ``meson-logs/coveragereport/index.html``."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1124
+#: ../../../devel/testing/main.rst:1128
 msgid ""
 "Further analysis can be conducted by running the ``gcov`` command directly "
 "on the various .gcda output files. Please read the ``gcov`` documentation "
 "for more information."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1129
+#: ../../../devel/testing/main.rst:1133
 msgid "Flaky tests"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1131
+#: ../../../devel/testing/main.rst:1135
 msgid ""
 "A flaky test is defined as a test that exhibits both a passing and a failing "
 "result with the same code on different runs. Some usual reasons for an "
@@ -1804,34 +1808,34 @@ msgid ""
 "dependency [4]_."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1136
+#: ../../../devel/testing/main.rst:1140
 msgid ""
 "In QEMU, tests that are identified to be flaky are normally disabled by "
 "default. Set the QEMU_TEST_FLAKY_TESTS environment variable before running "
 "the tests to enable them."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1141
+#: ../../../devel/testing/main.rst:1145
 msgid "References"
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1143
+#: ../../../devel/testing/main.rst:1147
 msgid "Sommerville, Ian (2016). Software Engineering. p. 233."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1144
+#: ../../../devel/testing/main.rst:1148
 msgid ""
 "Pressman, Roger S. & Maxim, Bruce R. (2020). Software Engineering, A "
 "Practitioner’s Approach. p. 48, 376, 378, 381."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1146
+#: ../../../devel/testing/main.rst:1150
 msgid ""
 "Pressman, Roger S. & Maxim, Bruce R. (2020). Software Engineering, A "
 "Practitioner’s Approach. p. 388."
 msgstr ""
 
-#: ../../../devel/testing/main.rst:1148
+#: ../../../devel/testing/main.rst:1152
 msgid ""
 "Luo, Qingzhou, et al. An empirical analysis of flaky tests. Proceedings of "
 "the 22nd ACM SIGSOFT International Symposium on Foundations of Software "

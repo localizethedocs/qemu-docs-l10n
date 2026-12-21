@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: QEMU master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:24+0000\n"
+"POT-Creation-Date: 2026-12-21 18:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -70,7 +70,7 @@ msgid "User-facing interfaces (e.g. VNC, SPICE, WebSocket)"
 msgstr ""
 
 #: ../../../system/security.rst:31
-msgid "Network protocols (e.g. NBD, live migration)"
+msgid "Network protocols (e.g. NBD)"
 msgstr ""
 
 #: ../../../system/security.rst:32
@@ -211,6 +211,14 @@ msgstr ""
 
 #: ../../../system/security.rst:102
 msgid ""
+"**virtio-gpu** with 3D acceleration. While VirtIO is generally preferred for "
+"the virtualisation use case we make an exception for 3D acceleration given "
+"the potentially large attack surface it presents. You should only use 3D "
+"acceleration with trusted guests."
+msgstr ""
+
+#: ../../../system/security.rst:107
+msgid ""
 "**memory allocation bounds**. There are many ways in which a QEMU process "
 "can legitimately consume an amount of memory that is significantly larger "
 "than the assigned guest RAM. QEMU's worst case memory usage should be "
@@ -223,7 +231,7 @@ msgid ""
 "not be classified as security flaws, but should be fixed as hardening bugs."
 msgstr ""
 
-#: ../../../system/security.rst:115
+#: ../../../system/security.rst:120
 msgid ""
 "**degraded guest behaviour**. There are a set of bugs which can lead guest "
 "hardware devices to misbehave. For example, a flawed virtual IOMMU operation "
@@ -236,7 +244,7 @@ msgid ""
 "handling as a security bug."
 msgstr ""
 
-#: ../../../system/security.rst:126
+#: ../../../system/security.rst:131
 msgid ""
 "**nested virtualization**. The scope for nested virtualization is to prevent "
 "a level 2 guest from breaking out into a level 1 guest. As noted above, a "
@@ -248,18 +256,36 @@ msgid ""
 "fixed, they will not be triaged as security flaws at this time."
 msgstr ""
 
-#: ../../../system/security.rst:136
+#: ../../../system/security.rst:141
 msgid ""
-"**migration/snapshots**. Migration failures and snapshot load failures are "
-"considered part of normal operation as long as the source virtual machine "
-"and savevm file, respectively, are still functional. Aborting the QEMU "
-"process at the migration/snapshot destination is similarly not considered a "
-"security issue. The migration stream is assumed to be secure as long as the "
-"design principles described in the Architecture section are held, in which "
-"case plain manipulation of the stream is not considered as an attack vector."
+"**migration/snapshots**. The user must deploy QEMU following the design "
+"principles described in the Architecture section to ensure that the "
+"migration stream is secure. Plain manipulation of the stream is not "
+"considered to be an attack vector. This means that:"
 msgstr ""
 
 #: ../../../system/security.rst:146
+msgid ""
+"Migration failures and snapshot load failures are part of normal operation; "
+"these are not bugs as long as the source virtual machine or savevm file are "
+"still functional."
+msgstr ""
+
+#: ../../../system/security.rst:149
+msgid ""
+"Aborts, crashes or misbehaviour of the destination QEMU due to an externally "
+"manipulated migration stream are bugs, but not security issues."
+msgstr ""
+
+#: ../../../system/security.rst:152
+msgid ""
+"A crash of the destination QEMU that can be triggered by a guest "
+"manipulating a device on the source QEMU before a migration may be a "
+"security issue, if it meets the other criteria we document for security "
+"issues."
+msgstr ""
+
+#: ../../../system/security.rst:157
 msgid ""
 "**uninitialized stack variables**. If the bug scenario relies on undefined "
 "behaviour from stack variables that lack explicit initialization, it will "
@@ -271,7 +297,7 @@ msgid ""
 "uninitialized stack variables."
 msgstr ""
 
-#: ../../../system/security.rst:156
+#: ../../../system/security.rst:167
 msgid ""
 "**low severity impact**. As a catch all rule, issues which are judged to "
 "have a \"low\" severity impact on the system will usually not justify "
@@ -279,11 +305,11 @@ msgid ""
 "routine bugs when time allows."
 msgstr ""
 
-#: ../../../system/security.rst:162
+#: ../../../system/security.rst:173
 msgid "Security status reporting"
 msgstr ""
 
-#: ../../../system/security.rst:164
+#: ../../../system/security.rst:175
 msgid ""
 "The QEMU project annotates types to explicitly state whether they are "
 "considered to provide a security boundary or not. For machine, accelerator "
@@ -292,38 +318,38 @@ msgid ""
 "and object types over time, to make their security status explicit."
 msgstr ""
 
-#: ../../../system/security.rst:170
+#: ../../../system/security.rst:181
 msgid ""
 "It is possible to control or identify the usage of types that do not offer "
 "an explicit security boundary using the ``insecure-input`` parameter to the "
 "``-compat`` argument, which accepts three values:"
 msgstr ""
 
-#: ../../../system/security.rst:174
+#: ../../../system/security.rst:185
 msgid ""
 "accept: usage of any type will be permitted. This is the current and "
 "historical default behaviour"
 msgstr ""
 
-#: ../../../system/security.rst:176
+#: ../../../system/security.rst:187
 msgid ""
 "warn: usage of types not explicitly declared secure will result in a warning "
 "message, but still be permitted."
 msgstr ""
 
-#: ../../../system/security.rst:178
+#: ../../../system/security.rst:189
 msgid ""
 "reject: usage of types not explicitly declared secure will result in an "
 "error message, and will not be permitted."
 msgstr ""
 
-#: ../../../system/security.rst:181
+#: ../../../system/security.rst:192
 msgid ""
 "The compatibility policy will be honoured both at initial startup of QEMU "
 "and during any runtime alterations made with monitor commands."
 msgstr ""
 
-#: ../../../system/security.rst:184
+#: ../../../system/security.rst:195
 msgid ""
 "The status of any type class can be queried at runtime using the ``qom-list-"
 "types`` command, whose returned information will flag any types declared as "
@@ -331,34 +357,34 @@ msgid ""
 "information for machine types."
 msgstr ""
 
-#: ../../../system/security.rst:189
+#: ../../../system/security.rst:200
 msgid ""
 "Machine type, accelerator and device security status can be queried using ``-"
 "machine help``, ``-accel help`` and ``-device help`` command line options "
 "respectively."
 msgstr ""
 
-#: ../../../system/security.rst:193
+#: ../../../system/security.rst:204
 msgid ""
 "Setting the ``.secure`` field to ``true`` in the ``TypeInfo`` instance for "
 "an Object class, declares that the type aims to provide a security boundary."
 msgstr ""
 
-#: ../../../system/security.rst:198
+#: ../../../system/security.rst:209
 msgid "Architecture"
 msgstr ""
 
-#: ../../../system/security.rst:200
+#: ../../../system/security.rst:211
 msgid ""
 "This section describes the design principles that ensure the security "
 "requirements are met."
 msgstr ""
 
-#: ../../../system/security.rst:204
+#: ../../../system/security.rst:215
 msgid "Guest Isolation"
 msgstr ""
 
-#: ../../../system/security.rst:206
+#: ../../../system/security.rst:217
 msgid ""
 "Guest isolation is the confinement of guest code to the virtual machine.  "
 "When guest code gains control of execution on the host this is called "
@@ -367,7 +393,7 @@ msgid ""
 "exceed their resource limits."
 msgstr ""
 
-#: ../../../system/security.rst:212
+#: ../../../system/security.rst:223
 msgid ""
 "QEMU presents an attack surface to the guest in the form of emulated "
 "devices. The guest must not be able to gain control of QEMU.  Bugs in "
@@ -376,7 +402,7 @@ msgid ""
 "to act in the context of the QEMU process on the host."
 msgstr ""
 
-#: ../../../system/security.rst:218
+#: ../../../system/security.rst:229
 msgid ""
 "Guests often interact with other guests and share resources with them. A "
 "malicious guest must not gain control of other guests or access their data.  "
@@ -384,18 +410,18 @@ msgid ""
 "users and processes unless explicitly shared with them by the user."
 msgstr ""
 
-#: ../../../system/security.rst:225
+#: ../../../system/security.rst:236
 msgid "Principle of Least Privilege"
 msgstr ""
 
-#: ../../../system/security.rst:227
+#: ../../../system/security.rst:238
 msgid ""
 "The principle of least privilege states that each component only has access "
 "to the privileges necessary for its function.  In the case of QEMU this "
 "means that each process only has access to resources belonging to the guest."
 msgstr ""
 
-#: ../../../system/security.rst:231
+#: ../../../system/security.rst:242
 msgid ""
 "The QEMU process should not have access to any resources that are "
 "inaccessible to the guest.  This way the guest does not gain anything by "
@@ -403,14 +429,14 @@ msgid ""
 "resources from within the guest."
 msgstr ""
 
-#: ../../../system/security.rst:236
+#: ../../../system/security.rst:247
 msgid ""
 "Following the principle of least privilege immediately fulfills guest "
 "isolation requirements.  For example, guest A only has access to its own "
 "disk image file ``a.img`` and not guest B's disk image file ``b.img``."
 msgstr ""
 
-#: ../../../system/security.rst:240
+#: ../../../system/security.rst:251
 msgid ""
 "In reality certain resources are inaccessible to the guest but must be "
 "available to QEMU to perform its function.  For example, host system calls "
@@ -418,7 +444,7 @@ msgid ""
 "into the QEMU process can then begin invoking host system calls."
 msgstr ""
 
-#: ../../../system/security.rst:245
+#: ../../../system/security.rst:256
 msgid ""
 "New features must be designed to follow the principle of least privilege. "
 "Should this not be possible for technical reasons, the security risk must be "
@@ -426,11 +452,11 @@ msgid ""
 "feature."
 msgstr ""
 
-#: ../../../system/security.rst:250
+#: ../../../system/security.rst:261
 msgid "Isolation mechanisms"
 msgstr ""
 
-#: ../../../system/security.rst:252
+#: ../../../system/security.rst:263
 msgid ""
 "Several isolation mechanisms are available to realize this architecture of "
 "guest isolation and the principle of least privilege.  With the exception of "
@@ -439,7 +465,7 @@ msgid ""
 "only described briefly for Linux here."
 msgstr ""
 
-#: ../../../system/security.rst:258
+#: ../../../system/security.rst:269
 msgid ""
 "The fundamental isolation mechanism is that QEMU processes must run as "
 "unprivileged users.  Sometimes it seems more convenient to launch QEMU as "
@@ -452,7 +478,7 @@ msgid ""
 "these devices by default."
 msgstr ""
 
-#: ../../../system/security.rst:267
+#: ../../../system/security.rst:278
 msgid ""
 "SELinux and AppArmor make it possible to confine processes beyond the "
 "traditional UNIX process and file permissions model.  They restrict the QEMU "
@@ -460,48 +486,48 @@ msgid ""
 "needed by QEMU."
 msgstr ""
 
-#: ../../../system/security.rst:272
+#: ../../../system/security.rst:283
 msgid ""
 "Resource limits and cgroup controllers provide throughput and utilization "
 "limits on key resources such as CPU time, memory, and I/O bandwidth."
 msgstr ""
 
-#: ../../../system/security.rst:275
+#: ../../../system/security.rst:286
 msgid ""
 "Linux namespaces can be used to make process, file system, and other system "
 "resources unavailable to QEMU.  A namespaced QEMU process is restricted to "
 "only those resources that were granted to it."
 msgstr ""
 
-#: ../../../system/security.rst:279
+#: ../../../system/security.rst:290
 msgid ""
 "Linux seccomp is available via the QEMU ``--sandbox`` option.  It disables "
 "system calls that are not needed by QEMU, thereby reducing the host kernel "
 "attack surface."
 msgstr ""
 
-#: ../../../system/security.rst:283
+#: ../../../system/security.rst:294
 msgid ""
 "Transport Layer Security (TLS) protocol can be used to ensure authenticity "
 "and encryption of the live migration connection where the network is "
 "untrusted."
 msgstr ""
 
-#: ../../../system/security.rst:287
+#: ../../../system/security.rst:298
 msgid "Sensitive configurations"
 msgstr ""
 
-#: ../../../system/security.rst:289
+#: ../../../system/security.rst:300
 msgid ""
 "There are aspects of QEMU that can have security implications which users & "
 "management applications must be aware of."
 msgstr ""
 
-#: ../../../system/security.rst:293
+#: ../../../system/security.rst:304
 msgid "Monitor console (QMP and HMP)"
 msgstr ""
 
-#: ../../../system/security.rst:295
+#: ../../../system/security.rst:306
 msgid ""
 "The monitor console (whether used with QMP or HMP) provides an interface to "
 "dynamically control many aspects of QEMU's runtime operation. Many of the "
@@ -509,7 +535,7 @@ msgid ""
 "system and/or trigger spawning of external processes."
 msgstr ""
 
-#: ../../../system/security.rst:300
+#: ../../../system/security.rst:311
 msgid ""
 "For example, the ``migrate`` command allows for the spawning of arbitrary "
 "processes for the purpose of tunnelling the migration data stream. The "
@@ -517,7 +543,7 @@ msgid ""
 "their content to the guest as a virtual disk."
 msgstr ""
 
-#: ../../../system/security.rst:305
+#: ../../../system/security.rst:316
 msgid ""
 "Unless QEMU is otherwise confined using technologies such as SELinux, "
 "AppArmor, or Linux namespaces, the monitor console should be considered to "
@@ -525,7 +551,7 @@ msgid ""
 "under."
 msgstr ""
 
-#: ../../../system/security.rst:309
+#: ../../../system/security.rst:320
 msgid ""
 "It is further important to consider the security of the character device "
 "backend over which the monitor console is exposed. It needs to have "
@@ -535,7 +561,7 @@ msgid ""
 "used for the monitor console."
 msgstr ""
 
-#: ../../../system/security.rst:315
+#: ../../../system/security.rst:326
 msgid ""
 "The general recommendation is that the monitor console should be exposed "
 "over a UNIX domain socket backend to the local host only. Use of the TCP "
@@ -543,18 +569,18 @@ msgid ""
 "both TLS encryption and authorization control policy on client connections."
 msgstr ""
 
-#: ../../../system/security.rst:320
+#: ../../../system/security.rst:331
 msgid ""
 "In summary, the monitor console is considered a privileged control interface "
 "to QEMU and as such should only be made accessible to a trusted management "
 "application or user."
 msgstr ""
 
-#: ../../../system/security.rst:325
+#: ../../../system/security.rst:336
 msgid "Block device network protocols (NBD, NFS, etc.)"
 msgstr ""
 
-#: ../../../system/security.rst:327
+#: ../../../system/security.rst:338
 msgid ""
 "When using QEMU to access remote storage over a network (such as QEMU acting "
 "as an NBD or NFS client) or to provide remote storage access (such as QEMU "
@@ -567,7 +593,7 @@ msgid ""
 "which certificates are allowed if the CA issues certs more broadly."
 msgstr ""
 
-#: ../../../system/security.rst:339
+#: ../../../system/security.rst:350
 msgid ""
 "Proper hardening of network connections cannot prevent a client from "
 "violating protocol, but does increase the complexity of an attack, because a "
@@ -575,4 +601,31 @@ msgid ""
 "send the bytes that will trigger any QEMU misbehavior.  Use of a hardened "
 "connection is therefore an environmental factor used in determining the risk "
 "and severity of a network-triggered bug."
+msgstr ""
+
+#: ../../../system/security.rst:359
+msgid "Migration (including live updates and snapshots)"
+msgstr ""
+
+#: ../../../system/security.rst:361
+msgid ""
+"The act of moving a guest around via the various migration mechanisms "
+"requires careful consideration of security boundaries being crossed. A live "
+"migration must only be allowed to occur if measures are in place to secure "
+"the transport being used against access or modification. In some "
+"configurations QEMU supports encryption of the migration stream. For setups "
+"that don't make use of this feature, it's the network owner's responsibility "
+"to provide proper isolation."
+msgstr ""
+
+#: ../../../system/security.rst:369
+msgid ""
+"For the non-live modalities such as snapshots, the media used to store the "
+"migration data (e.g. qcow2 file) must be accessible only to the entity in "
+"control of the migration infrastructure (e.g. cloud administrator or virtual "
+"machine management software). The guest owner is explicitly excluded in "
+"order to safeguard the infrastructure provider as well as avoid security "
+"policy conflicts. Moreover, end users operating QEMU directly should take "
+"care to only load a snapshot or migration from media originating from a "
+"trusted source."
 msgstr ""

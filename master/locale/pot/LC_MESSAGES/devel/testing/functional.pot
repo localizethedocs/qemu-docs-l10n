@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: QEMU master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-23 09:05+0000\n"
+"POT-Creation-Date: 2026-12-21 18:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -43,9 +43,9 @@ msgid ""
 "Note that if you don't use one of the QemuBaseTest based classes for your "
 "test, or if you spawn subprocesses from your test, you have to make sure "
 "that there is no TAP-incompatible output written to stdio, e.g. either by "
-"prefixing every line with a \"# \" to mark the output as a TAP comment, or e."
-"g. by capturing the stdout output of subprocesses (redirecting it to stderr "
-"is OK)."
+"prefixing every line with a \"# \" to mark the output as a TAP comment, or "
+"e.g. by capturing the stdout output of subprocesses (redirecting it to "
+"stderr is OK)."
 msgstr ""
 
 #: ../../../devel/testing/functional.rst:24
@@ -180,8 +180,8 @@ msgstr ""
 #: ../../../devel/testing/functional.rst:96
 msgid ""
 "``base.log`` contains the generic logging information that is written by the "
-"calls to the logging functions in the test code (e.g. by calling the ``self."
-"log.info()`` or ``self.log.debug()`` functions)."
+"calls to the logging functions in the test code (e.g. by calling the "
+"``self.log.info()`` or ``self.log.debug()`` functions)."
 msgstr ""
 
 #: ../../../devel/testing/functional.rst:99
@@ -528,11 +528,22 @@ msgid ""
 "the ``QEMU_TEST_REFRESH_CACHE`` environment variable."
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:333
+#: ../../../devel/testing/functional.rst:332
+msgid ""
+"To see progress information during the downloads, set ``QEMU_TEST_VERBOSE`` "
+"to ``1``. Since meson buffers output and only display it on completion, this "
+"is only suitable if running the test precaching directly::"
+msgstr ""
+
+#: ../../../devel/testing/functional.rst:336
+msgid "QEMU_TEST_VERBOSE=1 ./run tests/functional/mips/test_malta.py"
+msgstr ""
+
+#: ../../../devel/testing/functional.rst:339
 msgid "Skipping tests"
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:335
+#: ../../../devel/testing/functional.rst:341
 msgid ""
 "Since the test framework is based on the common Python unittest framework, "
 "you can use the usual Python decorators which allow for easily skipping "
@@ -541,13 +552,13 @@ msgid ""
 "further information about those decorators, please refer to:"
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:341
+#: ../../../devel/testing/functional.rst:347
 msgid ""
 "https://docs.python.org/3/library/unittest.html#skipping-tests-and-expected-"
 "failures"
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:343
+#: ../../../devel/testing/functional.rst:349
 msgid ""
 "While the conditions for skipping tests are often specifics of each one, "
 "there are recurring scenarios identified by the QEMU developers and the use "
@@ -555,32 +566,32 @@ msgid ""
 "tests."
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:347
+#: ../../../devel/testing/functional.rst:353
 msgid "Here is a list of the most used variables:"
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:350
+#: ../../../devel/testing/functional.rst:356
 msgid "QEMU_TEST_ALLOW_LARGE_STORAGE"
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:351
+#: ../../../devel/testing/functional.rst:357
 msgid ""
 "Tests which are going to fetch or produce assets considered *large* are not "
 "going to run unless that ``QEMU_TEST_ALLOW_LARGE_STORAGE=1`` is exported on "
 "the environment."
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:355
+#: ../../../devel/testing/functional.rst:361
 msgid ""
 "The definition of *large* is a bit arbitrary here, but it usually means an "
 "asset which occupies at least 1GB of size on disk when uncompressed."
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:359
+#: ../../../devel/testing/functional.rst:365
 msgid "QEMU_TEST_ALLOW_UNTRUSTED_CODE"
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:360
+#: ../../../devel/testing/functional.rst:366
 msgid ""
 "There are tests which will boot a kernel image or firmware that can be "
 "considered not safe to run on the developer's workstation, thus they are "
@@ -589,17 +600,17 @@ msgid ""
 "public available."
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:366
+#: ../../../devel/testing/functional.rst:372
 msgid ""
 "You should export ``QEMU_TEST_ALLOW_UNTRUSTED_CODE=1`` on the environment in "
 "order to allow tests which make use of those kind of assets."
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:370
+#: ../../../devel/testing/functional.rst:376
 msgid "QEMU_TEST_FLAKY_TESTS"
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:371
+#: ../../../devel/testing/functional.rst:377
 msgid ""
 "Some tests are not working reliably and thus are disabled by default. This "
 "includes tests that don't run reliably on GitLab's CI which usually expose "
@@ -608,7 +619,7 @@ msgid ""
 "raise a bug and then mark the test as shown on the code snippet below:"
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:378
+#: ../../../devel/testing/functional.rst:384
 msgid ""
 "# See https://gitlab.com/qemu-project/qemu/-/issues/nnnn\n"
 "@skipUnless(os.getenv('QEMU_TEST_FLAKY_TESTS'), 'Test is unstable on "
@@ -617,17 +628,17 @@ msgid ""
 "    do_something()"
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:385
+#: ../../../devel/testing/functional.rst:391
 msgid ""
 "Tests should not live in this state forever and should either be fixed or "
 "eventually removed."
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:389
+#: ../../../devel/testing/functional.rst:395
 msgid "QEMU_TEST_ALLOW_SLOW"
 msgstr ""
 
-#: ../../../devel/testing/functional.rst:390
+#: ../../../devel/testing/functional.rst:396
 msgid ""
 "Tests that have a very long runtime and might run into timeout issues e.g. "
 "if the QEMU binary has been compiled with debugging options enabled. To "
