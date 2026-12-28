@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: QEMU master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:24+0000\n"
+"POT-Creation-Date: 2026-12-28 19:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -143,52 +143,62 @@ msgid ""
 msgstr ""
 
 #: ../../../system/devices/ufs.rst:67
+msgid "``num-lanes`` (default 1, maximum 2)"
+msgstr ""
+
+#: ../../../system/devices/ufs.rst:67
+msgid ""
+"Number of Rx/Tx lanes supported by the controller advertised to the guest."
+msgstr ""
+
+#: ../../../system/devices/ufs.rst:70
 msgid "Logical Unit Properties"
 msgstr ""
 
-#: ../../../system/devices/ufs.rst:70
+#: ../../../system/devices/ufs.rst:73
 msgid "``drive``"
 msgstr ""
 
-#: ../../../system/devices/ufs.rst:70
+#: ../../../system/devices/ufs.rst:73
 msgid "Backing block device."
 msgstr ""
 
-#: ../../../system/devices/ufs.rst:74
+#: ../../../system/devices/ufs.rst:77
 msgid "``lun`` (default 0)"
 msgstr ""
 
-#: ../../../system/devices/ufs.rst:73
+#: ../../../system/devices/ufs.rst:76
 msgid ""
 "Logical unit number, 0 to 31. A host controller accepts up to 32 logical "
 "units."
 msgstr ""
 
-#: ../../../system/devices/ufs.rst:77
+#: ../../../system/devices/ufs.rst:80
 msgid "Limitations"
 msgstr ""
 
-#: ../../../system/devices/ufs.rst:79
+#: ../../../system/devices/ufs.rst:82
 msgid ""
 "UniPro and M-PHY are not modelled. Only the UIC commands needed for link "
-"startup, DME attribute access and hibernation are handled; DME reads return "
-"fixed values, and DME writes, power mode changes and hibernation do not "
-"change any link state."
+"startup, DME attribute access and hibernation are handled. Most DME reads "
+"return fixed values; and DME writes, power mode changes do not change any "
+"link state. M-PHY FSM state is modelled with 3 simple states (DISABLED, "
+"HIBERN8 or STALL) and DME reads for this return the current state."
 msgstr ""
 
-#: ../../../system/devices/ufs.rst:83
+#: ../../../system/devices/ufs.rst:88
 msgid ""
 "Only the ``QUERY TASK`` and ``ABORT TASK`` UTP task management requests are "
 "supported; other task management functions such as ``LOGICAL UNIT RESET`` "
 "return ``TASK MANAGEMENT FUNCTION NOT SUPPORTED``."
 msgstr ""
 
-#: ../../../system/devices/ufs.rst:87
+#: ../../../system/devices/ufs.rst:92
 msgid ""
 "The Boot and RPMB well-known logical units only answer basic SCSI commands "
 "such as INQUIRY; boot and RPMB data access are not emulated."
 msgstr ""
 
-#: ../../../system/devices/ufs.rst:89
+#: ../../../system/devices/ufs.rst:94
 msgid "The device cannot be migrated."
 msgstr ""
