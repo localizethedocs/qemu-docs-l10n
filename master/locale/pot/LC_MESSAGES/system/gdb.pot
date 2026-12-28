@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: QEMU master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:24+0000\n"
+"POT-Creation-Date: 2026-12-28 19:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -139,11 +139,11 @@ msgid ""
 "a port to the outside world."
 msgstr ""
 
-#: ../../../system/gdb.rst:83
+#: ../../../system/gdb.rst:85
 msgid "Debugging multicore machines"
 msgstr ""
 
-#: ../../../system/gdb.rst:85
+#: ../../../system/gdb.rst:87
 msgid ""
 "GDB's abstraction for debugging targets with multiple possible parallel "
 "flows of execution is a two layer one: it supports multiple \"inferiors\", "
@@ -158,7 +158,7 @@ msgid ""
 "second inferior."
 msgstr ""
 
-#: ../../../system/gdb.rst:97
+#: ../../../system/gdb.rst:99
 msgid ""
 "When you connect gdb to the gdbstub, it will automatically connect to the "
 "first inferior; you can display the CPUs in this cluster using the gdb "
@@ -166,25 +166,25 @@ msgid ""
 "management commands."
 msgstr ""
 
-#: ../../../system/gdb.rst:102
+#: ../../../system/gdb.rst:104
 msgid ""
 "For multi-cluster machines, unfortunately gdb does not by default handle "
 "multiple inferiors, and so you have to explicitly connect to them. First, "
 "you must connect with the ``extended-remote`` protocol, not ``remote``::"
 msgstr ""
 
-#: ../../../system/gdb.rst:107
+#: ../../../system/gdb.rst:109
 msgid "(gdb) target extended-remote localhost:1234"
 msgstr ""
 
-#: ../../../system/gdb.rst:109
+#: ../../../system/gdb.rst:111
 msgid ""
 "Once connected, gdb will have a single inferior, for the first cluster. You "
 "need to create inferiors for the other clusters and attach to them, like "
 "this::"
 msgstr ""
 
-#: ../../../system/gdb.rst:113
+#: ../../../system/gdb.rst:115
 msgid ""
 "(gdb) add-inferior\n"
 "Added inferior 2\n"
@@ -197,13 +197,13 @@ msgid ""
 "0x00000000 in ?? ()"
 msgstr ""
 
-#: ../../../system/gdb.rst:123
+#: ../../../system/gdb.rst:125
 msgid ""
 "Once you've done this, ``info threads`` will show CPUs in all the clusters "
 "you have attached to::"
 msgstr ""
 
-#: ../../../system/gdb.rst:126
+#: ../../../system/gdb.rst:128
 msgid ""
 "(gdb) info threads\n"
 "  Id   Target Id         Frame\n"
@@ -211,22 +211,22 @@ msgid ""
 "* 2.1  Thread 2.2 (cortex-m33-arm-cpu cpu [halted ]) 0x00000000 in ?? ()"
 msgstr ""
 
-#: ../../../system/gdb.rst:131
+#: ../../../system/gdb.rst:133
 msgid ""
 "You probably also want to set gdb to ``schedule-multiple`` mode, so that "
 "when you tell gdb to ``continue`` it resumes all CPUs, not just those in the "
 "cluster you are currently working on::"
 msgstr ""
 
-#: ../../../system/gdb.rst:135
+#: ../../../system/gdb.rst:137
 msgid "(gdb) set schedule-multiple on"
 msgstr ""
 
-#: ../../../system/gdb.rst:138
+#: ../../../system/gdb.rst:140
 msgid "Using unix sockets"
 msgstr ""
 
-#: ../../../system/gdb.rst:140
+#: ../../../system/gdb.rst:142
 msgid ""
 "An alternate method for connecting gdb to the QEMU gdbstub is to use a unix "
 "socket (if supported by your operating system). This is useful when running "
@@ -234,42 +234,42 @@ msgid ""
 "when running automated tests)."
 msgstr ""
 
-#: ../../../system/gdb.rst:145
+#: ../../../system/gdb.rst:147
 msgid ""
 "First create a chardev with the appropriate options, then instruct the "
 "gdbserver to use that device:"
 msgstr ""
 
-#: ../../../system/gdb.rst:150
+#: ../../../system/gdb.rst:152
 msgid ""
 "|qemu_system| -chardev socket,path=/tmp/gdb-"
 "socket,server=on,wait=off,id=gdb0 -gdb chardev:gdb0 -S ..."
 msgstr ""
 
-#: ../../../system/gdb.rst:152
+#: ../../../system/gdb.rst:154
 msgid ""
 "Start gdb as before, but this time connect using the path to the socket::"
 msgstr ""
 
-#: ../../../system/gdb.rst:155
+#: ../../../system/gdb.rst:157
 msgid "(gdb) target remote /tmp/gdb-socket"
 msgstr ""
 
-#: ../../../system/gdb.rst:157
+#: ../../../system/gdb.rst:159
 msgid ""
 "Note that to use a unix socket for the connection you will need gdb version "
 "9.0 or newer."
 msgstr ""
 
-#: ../../../system/gdb.rst:161
+#: ../../../system/gdb.rst:163
 msgid "Advanced debugging options"
 msgstr ""
 
-#: ../../../system/gdb.rst:164
+#: ../../../system/gdb.rst:166
 msgid "Changing single-stepping behaviour"
 msgstr ""
 
-#: ../../../system/gdb.rst:166
+#: ../../../system/gdb.rst:168
 msgid ""
 "The default single stepping behavior is step with the IRQs and timer service "
 "routines off. It is set this way because when gdb executes a single step it "
@@ -283,106 +283,106 @@ msgid ""
 "single step behavior:"
 msgstr ""
 
-#: ../../../system/gdb.rst:185
+#: ../../../system/gdb.rst:187
 msgid "``maintenance packet qqemu.sstepbits``"
 msgstr ""
 
-#: ../../../system/gdb.rst:178
+#: ../../../system/gdb.rst:180
 msgid "This will display the MASK bits used to control the single stepping IE:"
 msgstr ""
 
-#: ../../../system/gdb.rst:183
+#: ../../../system/gdb.rst:185
 msgid ""
 "(gdb) maintenance packet qqemu.sstepbits\n"
 "sending: \"qqemu.sstepbits\"\n"
 "received: \"ENABLE=1,NOIRQ=2,NOTIMER=4\""
 msgstr ""
 
-#: ../../../system/gdb.rst:195
+#: ../../../system/gdb.rst:197
 msgid "``maintenance packet qqemu.sstep``"
 msgstr ""
 
-#: ../../../system/gdb.rst:188
+#: ../../../system/gdb.rst:190
 msgid ""
 "This will display the current value of the mask used when single stepping IE:"
 msgstr ""
 
-#: ../../../system/gdb.rst:193
+#: ../../../system/gdb.rst:195
 msgid ""
 "(gdb) maintenance packet qqemu.sstep\n"
 "sending: \"qqemu.sstep\"\n"
 "received: \"0x7\""
 msgstr ""
 
-#: ../../../system/gdb.rst:205
+#: ../../../system/gdb.rst:207
 msgid "``maintenance packet Qqemu.sstep=HEX_VALUE``"
 msgstr ""
 
-#: ../../../system/gdb.rst:198
+#: ../../../system/gdb.rst:200
 msgid ""
 "This will change the single step mask, so if wanted to enable IRQs on the "
 "single step, but not timers, you would use:"
 msgstr ""
 
-#: ../../../system/gdb.rst:203
+#: ../../../system/gdb.rst:205
 msgid ""
 "(gdb) maintenance packet Qqemu.sstep=0x5\n"
 "sending: \"qemu.sstep=0x5\"\n"
 "received: \"OK\""
 msgstr ""
 
-#: ../../../system/gdb.rst:208
+#: ../../../system/gdb.rst:210
 msgid "Examining physical memory"
 msgstr ""
 
-#: ../../../system/gdb.rst:210
+#: ../../../system/gdb.rst:212
 msgid ""
 "Another feature that QEMU gdbstub provides is to toggle the memory GDB works "
 "with, by default GDB will show the current process memory respecting the "
 "virtual address translation."
 msgstr ""
 
-#: ../../../system/gdb.rst:214
+#: ../../../system/gdb.rst:216
 msgid ""
 "If you want to examine/change the physical memory you can set the gdbstub to "
 "work with the physical memory rather with the virtual one."
 msgstr ""
 
-#: ../../../system/gdb.rst:217
+#: ../../../system/gdb.rst:219
 msgid "The memory mode can be checked by sending the following command:"
 msgstr ""
 
-#: ../../../system/gdb.rst:221
+#: ../../../system/gdb.rst:223
 msgid "``maintenance packet qqemu.PhyMemMode``"
 msgstr ""
 
-#: ../../../system/gdb.rst:220
+#: ../../../system/gdb.rst:222
 msgid ""
 "This will return either 0 or 1, 1 indicates you are currently in the "
 "physical memory mode."
 msgstr ""
 
-#: ../../../system/gdb.rst:224
+#: ../../../system/gdb.rst:226
 msgid "``maintenance packet Qqemu.PhyMemMode:1``"
 msgstr ""
 
-#: ../../../system/gdb.rst:224
+#: ../../../system/gdb.rst:226
 msgid "This will change the memory mode to physical memory."
 msgstr ""
 
-#: ../../../system/gdb.rst:227
+#: ../../../system/gdb.rst:229
 msgid "``maintenance packet Qqemu.PhyMemMode:0``"
 msgstr ""
 
-#: ../../../system/gdb.rst:227
+#: ../../../system/gdb.rst:229
 msgid "This will change it back to normal memory mode."
 msgstr ""
 
-#: ../../../system/gdb.rst:230
+#: ../../../system/gdb.rst:232
 msgid "Security considerations"
 msgstr ""
 
-#: ../../../system/gdb.rst:232
+#: ../../../system/gdb.rst:234
 msgid ""
 "Connecting to the GDB socket allows running arbitrary code inside the guest; "
 "in case of the TCG emulation, which is not considered a security boundary, "
@@ -391,7 +391,7 @@ msgid ""
 "QEMU from the host."
 msgstr ""
 
-#: ../../../system/gdb.rst:238
+#: ../../../system/gdb.rst:240
 msgid ""
 "The GDB socket is not protected by authentication, authorization or "
 "encryption. It is therefore a responsibility of the user to make sure that "
